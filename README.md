@@ -14,6 +14,12 @@
 4. [AWS 服务选择](docs/mcp/aws.md) · [IAM](docs/mcp/iam.md) · [5xx 演练](docs/mcp/incident.md)
 5. [运维排障](docs/mcp/operations.md) · [官方资料](docs/mcp/sources.md)
 
+### MCP 官方文档中文译本
+
+[在线阅读中英对照](https://mapsic2025.github.io/LearnAgent/mcp/official.html) · [译文目录](docs/mcp/official.md) · [上游许可](MCP-LICENSE)
+
+基于[上游快照 aa5ff743](https://github.com/modelcontextprotocol/modelcontextprotocol/tree/aa5ff743903c20d5e6af50f16eeb0418705ea063/docs) 的 368 个 MDX 文件，按版本和主题分组。优先阅读 2026-07-28 的 27 篇使用指南和 31 篇规范。站内全文搜索收录这一版的译文（不含 Schema 长表），其他版本、草案和提案可在译文目录中查找。译文由本地机器翻译辅助完成，部分章节经过校订，实施时请对照英文原文。
+
 ## 专题一 · Orca
 
 1. [认识 Orca](docs/orca/intro.md) → [安装与升级](docs/orca/install.md) → [第一次并行会话](docs/orca/first.md)
@@ -39,7 +45,7 @@ python3 scripts/check.py
 npm run preview
 ```
 
-在 `docs/orca/` 编辑 Markdown。新专题单独建目录，更新 `docs/.vitepress/` 下的导航配置与 `docs/index.md`。Orca 用 `sidebar.json`，MCP 用 `mcp.json`。检查脚本核对编译后的站内链接、锚点与官方文档数目。上游增删页面时同步更新索引和检查基数。
+在 `docs/orca/` 编辑 Markdown。新专题单独建目录，更新 `docs/.vitepress/` 下的导航配置与 `docs/index.md`。Orca 用 `sidebar.json`，MCP 用 `mcp.json`，译本用 `translations.json`。译文放在 `docs/mcp/zh/`，原图放在 `docs/public/mcp-images/`。检查脚本核对编译后的站内链接、锚点与官方文档数目。上游增删页面时同步更新索引和检查基数。
 
 ## GitHub Pages 发布
 

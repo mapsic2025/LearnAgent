@@ -2,6 +2,8 @@
 
 本专题是面向 Python 和 AWS 用户的中文讲解，结合规范选读、SDK 实测与 LearnAgent 自编演练。版本基线为 **2026-07-28**。官网 Draft 的变动不自动计入本专题。
 
+[打开官方文档中文译本](./official.md) · [2026-07-28 使用指南](./official.md#guides) · [协议规范](./official.md#spec) · [翻译与许可说明](./official.md#license)
+
 ## 按问题查规范
 
 | 需要确认 | 一手资料 |

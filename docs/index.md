@@ -38,4 +38,4 @@ features:
 | 理解新版 MCP | [请求结构](./mcp/protocol.md) · [多轮输入](./mcp/interaction.md) · [版本迁移](./mcp/migration.md) |
 | 查询 AWS | [服务选型](./mcp/aws.md) · [IAM 授权](./mcp/iam.md) · [5xx 告警演练](./mcp/incident.md) |
 | 按症状排查 | [Orca 问题库](./orca/trouble.md) · [HTTP 400 实验](./mcp/http.md) · [MCP 运维](./mcp/operations.md) |
-| 查原文 | [Orca 中英索引](./orca/sources.md) · [MCP 规范与代码](./mcp/sources.md) |
+| 查原文 | [Orca 中英索引](./orca/sources.md) · [MCP 官方文档中文译本](./mcp/official.md) · [MCP 规范与代码](./mcp/sources.md) |

@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import translations from './translations.json'
 import mcp from './mcp.json'
 import sidebar from './sidebar.json'
 
@@ -21,7 +22,7 @@ export default defineConfig({
       ] },
       { text: 'GitHub', link: 'https://github.com/mapsic2025/LearnAgent' }
     ],
-    sidebar: {'/orca/':sidebar, '/mcp/':mcp}, outline: { level: [2,3], label: '本页目录' },
+    sidebar: {'/orca/':sidebar, '/mcp/zh/':translations, '/mcp/':mcp}, outline: { level: [2,3], label: '本页目录' },
     docFooter: {prev:'上一篇',next:'下一篇'},
     sidebarMenuLabel: '全书目录', returnToTopLabel: '回到顶部',
     darkModeSwitchLabel:'主题', lightModeSwitchTitle:'切换到浅色',darkModeSwitchTitle:'切换到深色',

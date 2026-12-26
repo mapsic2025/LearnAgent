@@ -1,4 +1,4 @@
-"""Validate static Pages URLs, HTML anchors, and the Orca document inventory."""
+"""Validate static Pages URLs, HTML anchors, and the Orca and MCP document inventories."""
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -38,11 +38,22 @@ for page, doc in pages.items():
             errors.append((page,link))
 
 nav = Path('docs/.vitepress')
-for group in json.loads((nav/'sidebar.json').read_text()) + json.loads((nav/'mcp.json').read_text()):
-    for item in group['items']:
-        assert prefix + item['link'][1:] + '.html' in pages, item
+for sidebar in ('sidebar', 'mcp', 'translations'):
+    for group in json.loads((nav / (sidebar + '.json')).read_text()):
+        for item in group['items']:
+            link = urlsplit(item['link'])
+            doc = pages[prefix + link.path[1:] + '.html']
+            assert not link.fragment or link.fragment in doc.ids, item
+
+translated = {k for k in pages if k.startswith(prefix+'mcp/zh/')}
+directory = pages[prefix+'mcp/official.html']
+assert len(translated) == 368
+assert translated <= {urljoin(prefix+'mcp/official.html', href) for href in directory.links}
+sources_mcp = {url for page in translated for url in pages[page].links
+               if url.startswith('https://github.com/modelcontextprotocol/modelcontextprotocol/blob/aa5ff743') and url.endswith('.mdx')}
+assert len(sources_mcp) == len(translated)
 sources = [s for s in pages[prefix+'orca/sources.html'].links if s.startswith('https://orca.dev/docs')]
 assert len(set(sources)) == len(sources) == 75, sources
 assert (root/'.nojekyll').exists()
 assert not errors, errors[:10]
-print(f'{len(pages)} HTML files, {len(sources)} Orca references, all local links and anchors OK')
+print(f'{len(pages)} HTML files, {len(translated)} MCP translations, {len(sources)} Orca references, all local links and anchors OK')

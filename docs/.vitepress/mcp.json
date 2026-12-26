@@ -1,5 +1,22 @@
 [
   {
+    "text": "官方文档 · 中文译本",
+    "items": [
+      {
+        "text": "译文目录 · 368 篇",
+        "link": "/mcp/official"
+      },
+      {
+        "text": "2026-07-28 使用指南",
+        "link": "/mcp/official#guides"
+      },
+      {
+        "text": "2026-07-28 协议规范",
+        "link": "/mcp/official#spec"
+      }
+    ]
+  },
+  {
     "text": "01 从告警认识 MCP",
     "collapsed": false,
     "items": [

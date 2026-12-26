@@ -1,0 +1,288 @@
+[
+  {
+    "text": "中文译本",
+    "items": [
+      {
+        "text": "全部译文与版本目录",
+        "link": "/mcp/official"
+      },
+      {
+        "text": "回到 MCP 专题",
+        "link": "/mcp/intro"
+      }
+    ]
+  },
+  {
+    "text": "2026-07-28 · 使用指南",
+    "items": [
+      {
+        "text": "什么是模型上下文协议（MCP）？",
+        "link": "/mcp/zh/docs/2026-07-28/getting-started/intro"
+      },
+      {
+        "text": "MCP 架构概览",
+        "link": "/mcp/zh/docs/2026-07-28/learn/architecture"
+      },
+      {
+        "text": "理解 MCP 服务器",
+        "link": "/mcp/zh/docs/2026-07-28/learn/server-concepts"
+      },
+      {
+        "text": "理解 MCP 客户端",
+        "link": "/mcp/zh/docs/2026-07-28/learn/client-concepts"
+      },
+      {
+        "text": "协议版本与演进",
+        "link": "/mcp/zh/docs/2026-07-28/learn/versioning"
+      },
+      {
+        "text": "官方 SDK",
+        "link": "/mcp/zh/docs/2026-07-28/sdk"
+      },
+      {
+        "text": "连接本地 MCP 服务器",
+        "link": "/mcp/zh/docs/2026-07-28/develop/connect-local-servers"
+      },
+      {
+        "text": "连接远程 MCP 服务器",
+        "link": "/mcp/zh/docs/2026-07-28/develop/connect-remote-servers"
+      },
+      {
+        "text": "构建 MCP 服务器",
+        "link": "/mcp/zh/docs/2026-07-28/develop/build-server"
+      },
+      {
+        "text": "构建 MCP 客户端",
+        "link": "/mcp/zh/docs/2026-07-28/develop/build-client"
+      },
+      {
+        "text": "客户端最佳实践",
+        "link": "/mcp/zh/docs/2026-07-28/develop/clients/client-best-practices"
+      },
+      {
+        "text": "借助 Agent Skills 开发",
+        "link": "/mcp/zh/docs/2026-07-28/develop/build-with-agent-skills"
+      },
+      {
+        "text": "调试指南",
+        "link": "/mcp/zh/docs/2026-07-28/tools/debugging"
+      },
+      {
+        "text": "MCP Inspector 入门",
+        "link": "/mcp/zh/docs/2026-07-28/tools/inspector"
+      },
+      {
+        "text": "Inspector 授权流程",
+        "link": "/mcp/zh/docs/2026-07-28/tools/inspector/authorization"
+      },
+      {
+        "text": "Inspector 命令行客户端",
+        "link": "/mcp/zh/docs/2026-07-28/tools/inspector/cli"
+      },
+      {
+        "text": "Inspector 配置与参数",
+        "link": "/mcp/zh/docs/2026-07-28/tools/inspector/configuration"
+      },
+      {
+        "text": "负载测试",
+        "link": "/mcp/zh/docs/2026-07-28/tools/inspector/load-testing"
+      },
+      {
+        "text": "mcpdo 连接客户端",
+        "link": "/mcp/zh/docs/2026-07-28/tools/inspector/mcpdo"
+      },
+      {
+        "text": "Inspector 中的新旧协议",
+        "link": "/mcp/zh/docs/2026-07-28/tools/inspector/protocol-eras"
+      },
+      {
+        "text": "Inspector 操作示例",
+        "link": "/mcp/zh/docs/2026-07-28/tools/inspector/recipes"
+      },
+      {
+        "text": "Inspector 安全设置",
+        "link": "/mcp/zh/docs/2026-07-28/tools/inspector/security"
+      },
+      {
+        "text": "Inspector 终端界面",
+        "link": "/mcp/zh/docs/2026-07-28/tools/inspector/tui"
+      },
+      {
+        "text": "Inspector 网页客户端",
+        "link": "/mcp/zh/docs/2026-07-28/tools/inspector/web"
+      },
+      {
+        "text": "理解 MCP 授权",
+        "link": "/mcp/zh/docs/2026-07-28/tutorials/security/authorization"
+      },
+      {
+        "text": "本地服务器安全",
+        "link": "/mcp/zh/docs/2026-07-28/tutorials/security/local-server-security"
+      },
+      {
+        "text": "安全最佳实践",
+        "link": "/mcp/zh/docs/2026-07-28/tutorials/security/security_best_practices"
+      }
+    ],
+    "collapsed": true
+  },
+  {
+    "text": "2026-07-28 · 协议规范",
+    "items": [
+      {
+        "text": "协议规范总览",
+        "link": "/mcp/zh/specification/2026-07-28/overview"
+      },
+      {
+        "text": "主要变更",
+        "link": "/mcp/zh/specification/2026-07-28/changelog"
+      },
+      {
+        "text": "协议架构",
+        "link": "/mcp/zh/specification/2026-07-28/architecture/overview"
+      },
+      {
+        "text": "基础协议概览",
+        "link": "/mcp/zh/specification/2026-07-28/basic/overview"
+      },
+      {
+        "text": "版本选择与向后兼容",
+        "link": "/mcp/zh/specification/2026-07-28/basic/versioning"
+      },
+      {
+        "text": "传输层概览",
+        "link": "/mcp/zh/specification/2026-07-28/basic/transports/overview"
+      },
+      {
+        "text": "标准输入输出（stdio）",
+        "link": "/mcp/zh/specification/2026-07-28/basic/transports/stdio"
+      },
+      {
+        "text": "Streamable HTTP",
+        "link": "/mcp/zh/specification/2026-07-28/basic/transports/streamable-http"
+      },
+      {
+        "text": "交互模式概览",
+        "link": "/mcp/zh/specification/2026-07-28/basic/patterns/overview"
+      },
+      {
+        "text": "服务端能力总览",
+        "link": "/mcp/zh/specification/2026-07-28/server/overview"
+      },
+      {
+        "text": "服务发现",
+        "link": "/mcp/zh/specification/2026-07-28/server/discover"
+      },
+      {
+        "text": "工具（Tools）",
+        "link": "/mcp/zh/specification/2026-07-28/server/tools"
+      },
+      {
+        "text": "资源（Resources）",
+        "link": "/mcp/zh/specification/2026-07-28/server/resources"
+      },
+      {
+        "text": "提示模板（Prompts）",
+        "link": "/mcp/zh/specification/2026-07-28/server/prompts"
+      },
+      {
+        "text": "授权服务器发现",
+        "link": "/mcp/zh/specification/2026-07-28/basic/authorization/authorization-server-discovery"
+      },
+      {
+        "text": "客户端注册",
+        "link": "/mcp/zh/specification/2026-07-28/basic/authorization/client-registration"
+      },
+      {
+        "text": "授权",
+        "link": "/mcp/zh/specification/2026-07-28/basic/authorization/overview"
+      },
+      {
+        "text": "授权安全注意事项",
+        "link": "/mcp/zh/specification/2026-07-28/basic/authorization/security-considerations"
+      },
+      {
+        "text": "取消请求",
+        "link": "/mcp/zh/specification/2026-07-28/basic/patterns/cancellation"
+      },
+      {
+        "text": "多轮往返请求（MRTR）",
+        "link": "/mcp/zh/specification/2026-07-28/basic/patterns/mrtr"
+      },
+      {
+        "text": "进度通知",
+        "link": "/mcp/zh/specification/2026-07-28/basic/patterns/progress"
+      },
+      {
+        "text": "订阅",
+        "link": "/mcp/zh/specification/2026-07-28/basic/patterns/subscriptions"
+      },
+      {
+        "text": "向用户征询信息（Elicitation）",
+        "link": "/mcp/zh/specification/2026-07-28/client/elicitation"
+      },
+      {
+        "text": "根目录（Roots）",
+        "link": "/mcp/zh/specification/2026-07-28/client/roots"
+      },
+      {
+        "text": "采样（Sampling）",
+        "link": "/mcp/zh/specification/2026-07-28/client/sampling"
+      },
+      {
+        "text": "已弃用与已移除的功能",
+        "link": "/mcp/zh/specification/2026-07-28/deprecated"
+      },
+      {
+        "text": "数据结构参考（Schema）",
+        "link": "/mcp/zh/specification/2026-07-28/schema"
+      },
+      {
+        "text": "缓存",
+        "link": "/mcp/zh/specification/2026-07-28/server/utilities/caching"
+      },
+      {
+        "text": "自动补全",
+        "link": "/mcp/zh/specification/2026-07-28/server/utilities/completion"
+      },
+      {
+        "text": "日志",
+        "link": "/mcp/zh/specification/2026-07-28/server/utilities/logging"
+      },
+      {
+        "text": "分页",
+        "link": "/mcp/zh/specification/2026-07-28/server/utilities/pagination"
+      }
+    ],
+    "collapsed": true
+  },
+  {
+    "text": "其他文档",
+    "items": [
+      {
+        "text": "扩展",
+        "link": "/mcp/official#extensions"
+      },
+      {
+        "text": "注册表",
+        "link": "/mcp/official#registry"
+      },
+      {
+        "text": "历史版本与草案",
+        "link": "/mcp/official#archives"
+      },
+      {
+        "text": "协议提案",
+        "link": "/mcp/official#seps"
+      },
+      {
+        "text": "社区治理",
+        "link": "/mcp/official#community"
+      },
+      {
+        "text": "翻译与许可",
+        "link": "/mcp/official#license"
+      }
+    ]
+  }
+]
