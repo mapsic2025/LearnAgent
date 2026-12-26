@@ -2,7 +2,19 @@
 
 面向 DevOps 工程师的中文 Agent 学习仓库。第一个专题是 [Orca](https://orca.dev/)，一款用 Git 工作树并行运行编程助手的桌面 IDE。
 
-## 第一次学习
+在线阅读 [LearnAgent](https://mapsic2025.github.io/LearnAgent/)。
+
+## 专题二 · MCP、Python 与 AWS
+
+以 CloudWatch 告警为例，从五版协议差异到只读接入。以 2026-07-28 为基线，正文按章标注官方出处。
+
+1. [认识 MCP](docs/mcp/intro.md) · [五个版本差异](docs/mcp/versions.md) · [在线切换报文](https://mapsic2025.github.io/LearnAgent/mcp/versions.html)
+2. [协议报文](docs/mcp/protocol.md) · [多轮输入、订阅与任务](docs/mcp/interaction.md) · [迁移与实测](docs/mcp/migration.md)
+3. [Python 服务](docs/mcp/python.md) · [HTTP 调试](docs/mcp/http.md) · [可运行源码](examples/mcp/)
+4. [AWS 服务选择](docs/mcp/aws.md) · [IAM](docs/mcp/iam.md) · [5xx 演练](docs/mcp/incident.md)
+5. [运维排障](docs/mcp/operations.md) · [官方资料](docs/mcp/sources.md)
+
+## 专题一 · Orca
 
 1. [认识 Orca](docs/orca/intro.md) → [安装与升级](docs/orca/install.md) → [第一次并行会话](docs/orca/first.md)
 2. [修复会误报成功的健康检查](docs/orca/lab.md) → [审查变更并交付](docs/orca/review.md)
@@ -27,17 +39,11 @@ python3 scripts/check.py
 npm run preview
 ```
 
-在 `docs/orca/` 编辑 Markdown。新专题单独建目录，更新 `docs/.vitepress/sidebar.json` 和 `docs/index.md`。检查脚本核对编译后的站内链接、锚点与官方文档数目。上游增删页面时同步更新索引和检查基数。
+在 `docs/orca/` 编辑 Markdown。新专题单独建目录，更新 `docs/.vitepress/` 下的导航配置与 `docs/index.md`。Orca 用 `sidebar.json`，MCP 用 `mcp.json`。检查脚本核对编译后的站内链接、锚点与官方文档数目。上游增删页面时同步更新索引和检查基数。
 
 ## GitHub Pages 发布
 
-`main` 保存源码，`gh-pages` 根目录保存已经生成的静态站点。只要托管支持私有仓库，就可以单独发布站点而保留源码仓库的私有状态。
-
-1. 先确认静态内容适合公开。Pages 一旦对外开放，访客可读取文章、搜索索引及构建产物。不要把凭据、内部日志或未脱敏配置放在 docs 下。
-2. 在 [Settings → Pages](https://github.com/mapsic2025/LearnAgent/settings/pages) 的 **Build and deployment** 选择 **Deploy from a branch**。
-3. 选择 **gh-pages** 和 **/ (root)**，点击 **Save**。等待 Pages 构建部署完成，访问 [https://mapsic2025.github.io/LearnAgent/](https://mapsic2025.github.io/LearnAgent/)。保存前这个地址可能返回 404。
-
-个人私有仓库使用 Pages 需要 GitHub Pro 等支持的方案。若当前账号是 Free，可以升级或另用一个公开仓库只托管产物。后者如改仓库名，需同步修改 `config.mts` 和 `scripts/check.py` 中的站点路径。参阅 [GitHub Pages 说明](https://docs.github.com/zh/pages/getting-started-with-github-pages/what-is-github-pages)。
+`main` 保存源码，`gh-pages` 根目录保存已经生成的静态站点。当前公开仓库使用 GitHub Pages 的 Deploy from a branch，分支为 gh-pages，目录为 / (root)。只提交适合公开的内容，切勿提交凭据或未脱敏日志。
 
 ### 更新站点
 

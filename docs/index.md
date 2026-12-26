@@ -1,38 +1,41 @@
 ---
 layout: home
 hero:
-  name: Orca 中文手册
-  text: 从第一个工作树到代码交付
-  tagline: 面向 DevOps 工程师。用一个健康检查故障，练习并行运行 Agent、验证改动和提交评审。
+  name: LearnAgent
+  text: DevOps 工程师的 Agent 手册
+  tagline: 在 Orca 中并行验证代码，用 Python 和 MCP 连接 AWS。从一次失败的健康检查，走到一场 5xx 告警排查。
   image:
     src: /flow.svg
     alt: 从 main 分出两棵工作树，各自测试，选一份改动提交评审
   actions:
     - theme: brand
-      text: 从头阅读 →
-      link: /orca/intro
+      text: 专题二 · 学习 MCP →
+      link: /mcp/intro
     - theme: alt
-      text: 直接做实验
-      link: /orca/lab
+      text: 专题一 · 阅读 Orca
+      link: /orca/intro
 features:
-  - title: 01　搭好环境
-    details: 选择安装包，连接自己的编程助手，确认工作树和会话各自负责什么。
-    link: /orca/install
-    linkText: 安装与升级
-  - title: 02　运行与验证
-    details: 把同一任务交给多个助手，用退出码和独立测试判断哪个方案可用。
+  - title: 01　Orca 并行开发
+    details: 创建独立工作树，比较多个助手的补丁，审查差异并提交合并请求。
     link: /orca/first
     linkText: 第一次并行会话
-  - title: 03　处理故障
-    details: 从现象定位问题。检查远程终端、工作树创建、GitHub 授权与 API 配额。
-    link: /orca/trouble
-    linkText: 按症状排查
+  - title: 02　MCP 五版对照
+    details: 切换协议日期，观察第一条请求的变化，了解 2026-07-28 如何处理无状态调用。
+    link: /mcp/versions
+    linkText: 打开版本对照实验
+  - title: 03　Python 与 AWS
+    details: 在本地模拟 CloudWatch 告警。无需云账号，使用官方 SDK 验证工具、资源和提示模板。
+    link: /mcp/python
+    linkText: 运行 Python 示例
 ---
+
 ## 学习地图
 
-| 我想了解 | 推荐阅读 |
+| 目标 | 推荐阅读 |
 |---|---|
-| 初始化一套可复用的环境 | [项目配置](./orca/config.md) · [管理密钥](./orca/secrets.md) · [远程主机](./orca/remote.md) |
-| 复核助手的每一次修改 | [代码评审](./orca/review.md) · [常用操作](./orca/recipes.md) · [Orca 的 CI](./orca/ci.md) |
-| 让助手定期工作 | [命令行](./orca/cli.md) · [定时巡检](./orca/automation.md) · [Bot 授权](./orca/bots.md) |
-| 对照英文官网查资料 | [75 篇文档中英索引与翻译范围](./orca/sources.md) |
+| 配置 Orca | [安装](./orca/install.md) · [工作树](./orca/workspace.md) · [密钥](./orca/secrets.md) · [远程主机](./orca/remote.md) |
+| 验证与交付 | [健康检查实验](./orca/lab.md) · [代码评审](./orca/review.md) · [定时巡检](./orca/automation.md) |
+| 理解新版 MCP | [请求结构](./mcp/protocol.md) · [多轮输入](./mcp/interaction.md) · [版本迁移](./mcp/migration.md) |
+| 查询 AWS | [服务选型](./mcp/aws.md) · [IAM 授权](./mcp/iam.md) · [5xx 告警演练](./mcp/incident.md) |
+| 按症状排查 | [Orca 问题库](./orca/trouble.md) · [HTTP 400 实验](./mcp/http.md) · [MCP 运维](./mcp/operations.md) |
+| 查原文 | [Orca 中英索引](./orca/sources.md) · [MCP 规范与代码](./mcp/sources.md) |

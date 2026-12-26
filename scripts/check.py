@@ -37,7 +37,8 @@ for page, doc in pages.items():
         elif u.fragment and path in pages and unquote(u.fragment) not in pages[path].ids:
             errors.append((page,link))
 
-for group in json.loads(Path('docs/.vitepress/sidebar.json').read_text()):
+nav = Path('docs/.vitepress')
+for group in json.loads((nav/'sidebar.json').read_text()) + json.loads((nav/'mcp.json').read_text()):
     for item in group['items']:
         assert prefix + item['link'][1:] + '.html' in pages, item
 sources = [s for s in pages[prefix+'orca/sources.html'].links if s.startswith('https://orca.dev/docs')]

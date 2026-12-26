@@ -1,0 +1,14 @@
+{
+  "jsonrpc": "2.0",
+  "id": 41,
+  "method": "tools/call",
+  "params": {
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {},
+      "io.modelcontextprotocol/clientInfo": {"name": "learnagent", "version": "1.0"}
+    },
+    "name": "alarm_snapshot",
+    "arguments": {"service": "checkout"}
+  }
+}

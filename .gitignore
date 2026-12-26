@@ -3,3 +3,5 @@ docs/.vitepress/dist/
 docs/.vitepress/cache/
 .env*
 .DS_Store
+__pycache__/
+.venv/

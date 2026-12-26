@@ -1,0 +1,80 @@
+[
+  {
+    "text": "01 从告警认识 MCP",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "MCP 入门",
+        "link": "/mcp/intro"
+      },
+      {
+        "text": "五个正式版本对照",
+        "link": "/mcp/versions"
+      }
+    ]
+  },
+  {
+    "text": "02 深入 2026-07-28",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "请求、发现与结果",
+        "link": "/mcp/protocol"
+      },
+      {
+        "text": "多轮输入、订阅与 Tasks",
+        "link": "/mcp/interaction"
+      },
+      {
+        "text": "旧服务迁移与五版实测",
+        "link": "/mcp/migration"
+      }
+    ]
+  },
+  {
+    "text": "03 Python 动手实验",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "实验一 · 写一个告警服务",
+        "link": "/mcp/python"
+      },
+      {
+        "text": "实验二 · 复现一次 HTTP 400",
+        "link": "/mcp/http"
+      }
+    ]
+  },
+  {
+    "text": "04 AWS Cloud 实践",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "AWS Labs 服务怎么选",
+        "link": "/mcp/aws"
+      },
+      {
+        "text": "接入真实 AWS 前的权限检查",
+        "link": "/mcp/iam"
+      },
+      {
+        "text": "演练 · CloudWatch 5xx 告警",
+        "link": "/mcp/incident"
+      }
+    ]
+  },
+  {
+    "text": "05 运维与故障定位",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "部署、缓存与排障",
+        "link": "/mcp/operations"
+      },
+      {
+        "text": "官方资料与实验代码",
+        "link": "/mcp/sources"
+      }
+    ]
+  }
+]

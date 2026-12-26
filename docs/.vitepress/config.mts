@@ -1,21 +1,27 @@
 import { defineConfig } from 'vitepress'
+import mcp from './mcp.json'
 import sidebar from './sidebar.json'
 
 export default defineConfig({
   title: 'LearnAgent',
-  description: 'DevOps 工程师的 Agent 学习手册，含 Orca 中文指南、实验与故障排查。',
+  description: 'DevOps 工程师的 Agent 学习手册，含 Orca、MCP 五版对照、Python 与 AWS 实验。',
   lang: 'zh-CN',
   base: '/LearnAgent/',
   head: [['link', { rel: 'icon', href: '/LearnAgent/mark.svg' }]],
   themeConfig: {
     logo: '/mark.svg',
     nav: [
-      { text: 'Orca 手册', link: '/orca/intro' },
-      { text: '动手实验', link: '/orca/lab' },
-      { text: '排查问题', link: '/orca/trouble' },
-      { text: '中英索引', link: '/orca/sources' }
+      { text: 'Orca 手册', link: '/orca/intro', activeMatch: '^/orca/' },
+      { text: 'MCP 手册', link: '/mcp/intro', activeMatch: '^/mcp/' },
+      { text: '动手实验', items: [
+        {text: 'Orca · 健康检查', link: '/orca/lab'},
+        {text: 'MCP · 五版对照', link: '/mcp/versions'},
+        {text: 'Python · 告警服务', link: '/mcp/python'},
+        {text: 'AWS · 5xx 排障', link: '/mcp/incident'}
+      ] },
+      { text: 'GitHub', link: 'https://github.com/mapsic2025/LearnAgent' }
     ],
-    sidebar, outline: { level: [2,3], label: '本页目录' },
+    sidebar: {'/orca/':sidebar, '/mcp/':mcp}, outline: { level: [2,3], label: '本页目录' },
     docFooter: {prev:'上一篇',next:'下一篇'},
     sidebarMenuLabel: '全书目录', returnToTopLabel: '回到顶部',
     darkModeSwitchLabel:'主题', lightModeSwitchTitle:'切换到浅色',darkModeSwitchTitle:'切换到深色',
@@ -30,6 +36,6 @@ export default defineConfig({
           footer: {selectText:'选择',navigateText:'切换',closeText:'关闭'} }
       }
     }},
-    footer: { message:'LearnAgent · 非官方中文学习手册　<a href="/LearnAgent/orca/sources.html">来源与许可</a>' }
+    footer: { message:'LearnAgent · 非官方中文学习手册　<a href="/LearnAgent/orca/sources.html">Orca 许可</a> · <a href="/LearnAgent/mcp/sources.html">MCP 来源</a>' }
   }
 })

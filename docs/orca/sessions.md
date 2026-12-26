@@ -31,3 +31,5 @@ Orca 保留 Claude Code 与 Codex 的配置约定，沿用 `.claude/` 和 `.code
 <small>官方文档选译　·　[MCP servers](https://orca.dev/docs/agents/mcp-servers)</small>
 
 MCP（模型上下文协议）允许助手使用额外工具，例如工单系统、数据库或文档查询。在 **Settings → MCP servers** 给目标主机添加并登录服务，随后在该主机新开的助手会话中使用。接入前先看哪些会话可以获得工具，先用只读的测试项目验证。
+
+从零接入可参考 [MCP 专题](../mcp/intro.md) 和 [Python 告警服务](../mcp/python.md)。
