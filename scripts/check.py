@@ -38,13 +38,22 @@ for page, doc in pages.items():
             errors.append((page,link))
 
 nav = Path('docs/.vitepress')
-for sidebar in ('sidebar', 'mcp', 'translations', 'skills'):
+for sidebar in ('sidebar', 'mcp', 'translations', 'skills', 'fastmcp'):
     for group in json.loads((nav / (sidebar + '.json')).read_text()):
         for item in group['items']:
             link = urlsplit(item['link'])
+            if link.netloc:
+                assert item['link'] == 'https://fastmcp.cn/getting-started/welcome'
+                continue
             doc = pages[prefix + link.path[1:] + '.html']
             assert not link.fragment or link.fragment in doc.ids, item
 
+fast_pages = {k for k in pages if k.startswith(prefix+'mcp/fastmcp/')}
+fast_index = prefix+'mcp/fastmcp.html'
+assert len(fast_pages) == 387
+assert fast_pages <= {urljoin(fast_index, link) for link in pages[fast_index].links}
+assert len({u for page in fast_pages for u in pages[page].links
+            if u.startswith('https://github.com/PrefectHQ/fastmcp/blob/v4.2.11/docs/') and u.endswith('.mdx')}) == 387
 skill_pages = {k for k in pages if k.startswith(prefix+'skills/')}
 assert len(skill_pages) == 12
 assert len({url for page in skill_pages for url in pages[page].links
@@ -60,4 +69,4 @@ sources = [s for s in pages[prefix+'orca/sources.html'].links if s.startswith('h
 assert len(set(sources)) == len(sources) == 75, sources
 assert (root/'.nojekyll').exists()
 assert not errors, errors[:10]
-print(f'{len(pages)} HTML files, {len(translated)} MCP translations, {len(sources)} Orca references, all local links and anchors OK')
+print(f'{len(pages)} HTML files, {len(fast_pages)} FastMCP pages, {len(translated)} MCP translations, {len(sources)} Orca references, all local links and anchors OK')

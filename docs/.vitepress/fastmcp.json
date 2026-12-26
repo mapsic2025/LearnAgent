@@ -1,0 +1,693 @@
+[
+  {
+    "text": "FastMCP 4.2.11",
+    "items": [
+      {
+        "text": "FastMCP 4.2.11 中文目录",
+        "link": "/mcp/fastmcp"
+      },
+      {
+        "text": "FastMCP 中文站 ↗",
+        "link": "https://fastmcp.cn/getting-started/welcome"
+      },
+      {
+        "text": "Python API 参考",
+        "link": "/mcp/fastmcp#api"
+      },
+      {
+        "text": "返回 MCP 手册",
+        "link": "/mcp/intro"
+      }
+    ]
+  },
+  {
+    "text": "入门与升级",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "认识 FastMCP",
+        "link": "/mcp/fastmcp/getting-started/welcome"
+      },
+      {
+        "text": "安装与验证",
+        "link": "/mcp/fastmcp/getting-started/installation"
+      },
+      {
+        "text": "快速入门",
+        "link": "/mcp/fastmcp/getting-started/quickstart"
+      },
+      {
+        "text": "FastMCP 4 新特性",
+        "link": "/mcp/fastmcp/getting-started/whats-new"
+      },
+      {
+        "text": "AI 辅助开发",
+        "link": "/mcp/fastmcp/getting-started/ai-assisted-development"
+      },
+      {
+        "text": "从 FastMCP 2 迁移",
+        "link": "/mcp/fastmcp/getting-started/upgrading/from-fastmcp-2"
+      },
+      {
+        "text": "从 FastMCP 3 迁移",
+        "link": "/mcp/fastmcp/getting-started/upgrading/from-fastmcp-3"
+      },
+      {
+        "text": "从 FastMCP 4.1 迁移",
+        "link": "/mcp/fastmcp/getting-started/upgrading/from-fastmcp-4-1"
+      },
+      {
+        "text": "从底层 SDK v1 迁移",
+        "link": "/mcp/fastmcp/getting-started/upgrading/from-low-level-sdk-v1"
+      },
+      {
+        "text": "从底层 SDK v2 迁移",
+        "link": "/mcp/fastmcp/getting-started/upgrading/from-low-level-sdk-v2"
+      },
+      {
+        "text": "从 MCP SDK v1 迁移",
+        "link": "/mcp/fastmcp/getting-started/upgrading/from-mcp-sdk-v1"
+      },
+      {
+        "text": "从 MCP SDK v2 迁移",
+        "link": "/mcp/fastmcp/getting-started/upgrading/from-mcp-sdk-v2"
+      }
+    ]
+  },
+  {
+    "text": "服务端",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "FastMCP 服务器",
+        "link": "/mcp/fastmcp/servers/server"
+      },
+      {
+        "text": "定义工具",
+        "link": "/mcp/fastmcp/servers/tools"
+      },
+      {
+        "text": "资源与资源模板",
+        "link": "/mcp/fastmcp/servers/resources"
+      },
+      {
+        "text": "提示模板",
+        "link": "/mcp/fastmcp/servers/prompts"
+      },
+      {
+        "text": "通过 MCP 分发 Skills",
+        "link": "/mcp/fastmcp/servers/skills"
+      },
+      {
+        "text": "智能体反馈（上游标注未发布）",
+        "link": "/mcp/fastmcp/servers/agent-feedback"
+      },
+      {
+        "text": "身份认证",
+        "link": "/mcp/fastmcp/servers/auth/authentication"
+      },
+      {
+        "text": "完整 OAuth 服务器",
+        "link": "/mcp/fastmcp/servers/auth/full-oauth-server"
+      },
+      {
+        "text": "多种认证来源",
+        "link": "/mcp/fastmcp/servers/auth/multi-auth"
+      },
+      {
+        "text": "OAuth 代理",
+        "link": "/mcp/fastmcp/servers/auth/oauth-proxy"
+      },
+      {
+        "text": "OIDC 代理",
+        "link": "/mcp/fastmcp/servers/auth/oidc-proxy"
+      },
+      {
+        "text": "远程 OAuth",
+        "link": "/mcp/fastmcp/servers/auth/remote-oauth"
+      },
+      {
+        "text": "验证令牌",
+        "link": "/mcp/fastmcp/servers/auth/token-verification"
+      },
+      {
+        "text": "授权",
+        "link": "/mcp/fastmcp/servers/authorization"
+      },
+      {
+        "text": "参数补全",
+        "link": "/mcp/fastmcp/servers/completions"
+      },
+      {
+        "text": "组合服务器",
+        "link": "/mcp/fastmcp/servers/composition"
+      },
+      {
+        "text": "MCP 上下文",
+        "link": "/mcp/fastmcp/servers/context"
+      },
+      {
+        "text": "依赖注入",
+        "link": "/mcp/fastmcp/servers/dependency-injection"
+      },
+      {
+        "text": "向用户征询输入",
+        "link": "/mcp/fastmcp/servers/elicitation"
+      },
+      {
+        "text": "事件",
+        "link": "/mcp/fastmcp/servers/events"
+      },
+      {
+        "text": "服务器扩展",
+        "link": "/mcp/fastmcp/servers/extensions"
+      },
+      {
+        "text": "图标",
+        "link": "/mcp/fastmcp/servers/icons"
+      },
+      {
+        "text": "生命周期",
+        "link": "/mcp/fastmcp/servers/lifespan"
+      },
+      {
+        "text": "向客户端发送日志",
+        "link": "/mcp/fastmcp/servers/logging"
+      },
+      {
+        "text": "中间件",
+        "link": "/mcp/fastmcp/servers/middleware"
+      },
+      {
+        "text": "分页",
+        "link": "/mcp/fastmcp/servers/pagination"
+      },
+      {
+        "text": "报告进度",
+        "link": "/mcp/fastmcp/servers/progress"
+      },
+      {
+        "text": "自定义提供方",
+        "link": "/mcp/fastmcp/servers/providers/custom"
+      },
+      {
+        "text": "文件系统提供方",
+        "link": "/mcp/fastmcp/servers/providers/filesystem"
+      },
+      {
+        "text": "本地提供方",
+        "link": "/mcp/fastmcp/servers/providers/local"
+      },
+      {
+        "text": "组件提供方概览",
+        "link": "/mcp/fastmcp/servers/providers/overview"
+      },
+      {
+        "text": "MCP 代理提供方",
+        "link": "/mcp/fastmcp/servers/providers/proxy"
+      },
+      {
+        "text": "采样",
+        "link": "/mcp/fastmcp/servers/sampling"
+      },
+      {
+        "text": "会话状态",
+        "link": "/mcp/fastmcp/servers/sessions"
+      },
+      {
+        "text": "存储后端",
+        "link": "/mcp/fastmcp/servers/storage-backends"
+      },
+      {
+        "text": "后台任务",
+        "link": "/mcp/fastmcp/servers/tasks"
+      },
+      {
+        "text": "OpenTelemetry 可观测性",
+        "link": "/mcp/fastmcp/servers/telemetry"
+      },
+      {
+        "text": "测试 FastMCP 服务器",
+        "link": "/mcp/fastmcp/servers/testing"
+      },
+      {
+        "text": "工具指纹",
+        "link": "/mcp/fastmcp/servers/tool-fingerprinting"
+      },
+      {
+        "text": "代码模式",
+        "link": "/mcp/fastmcp/servers/transforms/code-mode"
+      },
+      {
+        "text": "命名空间转换",
+        "link": "/mcp/fastmcp/servers/transforms/namespace"
+      },
+      {
+        "text": "将提示模板转为工具",
+        "link": "/mcp/fastmcp/servers/transforms/prompts-as-tools"
+      },
+      {
+        "text": "将资源转为工具",
+        "link": "/mcp/fastmcp/servers/transforms/resources-as-tools"
+      },
+      {
+        "text": "工具搜索",
+        "link": "/mcp/fastmcp/servers/transforms/tool-search"
+      },
+      {
+        "text": "工具转换",
+        "link": "/mcp/fastmcp/servers/transforms/tool-transformation"
+      },
+      {
+        "text": "转换机制概览",
+        "link": "/mcp/fastmcp/servers/transforms/transforms"
+      },
+      {
+        "text": "组件版本管理",
+        "link": "/mcp/fastmcp/servers/versioning"
+      },
+      {
+        "text": "组件可见性",
+        "link": "/mcp/fastmcp/servers/visibility"
+      }
+    ]
+  },
+  {
+    "text": "客户端",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "FastMCP 客户端",
+        "link": "/mcp/fastmcp/clients/client"
+      },
+      {
+        "text": "调用工具",
+        "link": "/mcp/fastmcp/clients/tools"
+      },
+      {
+        "text": "Bearer 令牌认证",
+        "link": "/mcp/fastmcp/clients/auth/bearer"
+      },
+      {
+        "text": "CIMD 认证",
+        "link": "/mcp/fastmcp/clients/auth/cimd"
+      },
+      {
+        "text": "机器间认证",
+        "link": "/mcp/fastmcp/clients/auth/client-credentials"
+      },
+      {
+        "text": "OAuth 认证",
+        "link": "/mcp/fastmcp/clients/auth/oauth"
+      },
+      {
+        "text": "客户端组",
+        "link": "/mcp/fastmcp/clients/client-groups"
+      },
+      {
+        "text": "仅安装客户端",
+        "link": "/mcp/fastmcp/clients/client-only-package"
+      },
+      {
+        "text": "征询用户输入",
+        "link": "/mcp/fastmcp/clients/elicitation"
+      },
+      {
+        "text": "fastmcp-remote",
+        "link": "/mcp/fastmcp/clients/fastmcp-remote"
+      },
+      {
+        "text": "接收服务器日志",
+        "link": "/mcp/fastmcp/clients/logging"
+      },
+      {
+        "text": "通知",
+        "link": "/mcp/fastmcp/clients/notifications"
+      },
+      {
+        "text": "监控进度",
+        "link": "/mcp/fastmcp/clients/progress"
+      },
+      {
+        "text": "获取提示模板",
+        "link": "/mcp/fastmcp/clients/prompts"
+      },
+      {
+        "text": "读取资源",
+        "link": "/mcp/fastmcp/clients/resources"
+      },
+      {
+        "text": "客户端根目录",
+        "link": "/mcp/fastmcp/clients/roots"
+      },
+      {
+        "text": "大模型采样",
+        "link": "/mcp/fastmcp/clients/sampling"
+      },
+      {
+        "text": "客户端后台任务",
+        "link": "/mcp/fastmcp/clients/tasks"
+      },
+      {
+        "text": "客户端传输方式",
+        "link": "/mcp/fastmcp/clients/transports"
+      }
+    ]
+  },
+  {
+    "text": "部署",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "运行你的服务器",
+        "link": "/mcp/fastmcp/deployment/running-server"
+      },
+      {
+        "text": "FastMCP Gateway",
+        "link": "/mcp/fastmcp/deployment/fastmcp-gateway"
+      },
+      {
+        "text": "HTTP 部署",
+        "link": "/mcp/fastmcp/deployment/http"
+      },
+      {
+        "text": "沙箱中的智能体",
+        "link": "/mcp/fastmcp/deployment/sandboxed-agents"
+      },
+      {
+        "text": "项目配置",
+        "link": "/mcp/fastmcp/deployment/server-configuration"
+      }
+    ]
+  },
+  {
+    "text": "命令行",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "命令行概览",
+        "link": "/mcp/fastmcp/cli/overview"
+      },
+      {
+        "text": "认证工具",
+        "link": "/mcp/fastmcp/cli/auth"
+      },
+      {
+        "text": "客户端命令",
+        "link": "/mcp/fastmcp/cli/client"
+      },
+      {
+        "text": "生成命令行工具",
+        "link": "/mcp/fastmcp/cli/generate-cli"
+      },
+      {
+        "text": "检查服务器",
+        "link": "/mcp/fastmcp/cli/inspecting"
+      },
+      {
+        "text": "安装 MCP 服务器",
+        "link": "/mcp/fastmcp/cli/install-mcp"
+      },
+      {
+        "text": "运行服务器",
+        "link": "/mcp/fastmcp/cli/running"
+      }
+    ]
+  },
+  {
+    "text": "集成",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "Anthropic API 集成",
+        "link": "/mcp/fastmcp/integrations/anthropic"
+      },
+      {
+        "text": "Auth0 OAuth 集成",
+        "link": "/mcp/fastmcp/integrations/auth0"
+      },
+      {
+        "text": "AuthKit 集成",
+        "link": "/mcp/fastmcp/integrations/authkit"
+      },
+      {
+        "text": "Authplane OAuth 集成",
+        "link": "/mcp/fastmcp/integrations/authplane"
+      },
+      {
+        "text": "AWS Cognito OAuth 集成",
+        "link": "/mcp/fastmcp/integrations/aws-cognito"
+      },
+      {
+        "text": "Azure (Microsoft Entra ID) OAuth 集成",
+        "link": "/mcp/fastmcp/integrations/azure"
+      },
+      {
+        "text": "ChatGPT 集成",
+        "link": "/mcp/fastmcp/integrations/chatgpt"
+      },
+      {
+        "text": "Claude Code 集成",
+        "link": "/mcp/fastmcp/integrations/claude-code"
+      },
+      {
+        "text": "Claude Desktop 集成",
+        "link": "/mcp/fastmcp/integrations/claude-desktop"
+      },
+      {
+        "text": "Codex CLI 集成",
+        "link": "/mcp/fastmcp/integrations/codex-cli"
+      },
+      {
+        "text": "Cursor 集成",
+        "link": "/mcp/fastmcp/integrations/cursor"
+      },
+      {
+        "text": "Descope 集成",
+        "link": "/mcp/fastmcp/integrations/descope"
+      },
+      {
+        "text": "Discord OAuth 集成",
+        "link": "/mcp/fastmcp/integrations/discord"
+      },
+      {
+        "text": "Eunomia Authorization 集成",
+        "link": "/mcp/fastmcp/integrations/eunomia-authorization"
+      },
+      {
+        "text": "FastAPI 集成",
+        "link": "/mcp/fastmcp/integrations/fastapi"
+      },
+      {
+        "text": "Gemini CLI 集成",
+        "link": "/mcp/fastmcp/integrations/gemini-cli"
+      },
+      {
+        "text": "Gemini SDK 集成",
+        "link": "/mcp/fastmcp/integrations/gemini"
+      },
+      {
+        "text": "GitHub OAuth 集成",
+        "link": "/mcp/fastmcp/integrations/github"
+      },
+      {
+        "text": "Google OAuth 集成",
+        "link": "/mcp/fastmcp/integrations/google"
+      },
+      {
+        "text": "Goose 集成",
+        "link": "/mcp/fastmcp/integrations/goose"
+      },
+      {
+        "text": "Hugging Face OAuth 集成",
+        "link": "/mcp/fastmcp/integrations/huggingface"
+      },
+      {
+        "text": "Keycloak OAuth 集成",
+        "link": "/mcp/fastmcp/integrations/keycloak"
+      },
+      {
+        "text": "MCP JSON Configuration 集成",
+        "link": "/mcp/fastmcp/integrations/mcp-json-configuration"
+      },
+      {
+        "text": "OCI IAM OAuth 集成",
+        "link": "/mcp/fastmcp/integrations/oci"
+      },
+      {
+        "text": "OpenAI API 集成",
+        "link": "/mcp/fastmcp/integrations/openai"
+      },
+      {
+        "text": "OpenAPI 集成",
+        "link": "/mcp/fastmcp/integrations/openapi"
+      },
+      {
+        "text": "Permit.io Authorization 集成",
+        "link": "/mcp/fastmcp/integrations/permit"
+      },
+      {
+        "text": "PropelAuth 集成",
+        "link": "/mcp/fastmcp/integrations/propelauth"
+      },
+      {
+        "text": "Pydantic AI 集成",
+        "link": "/mcp/fastmcp/integrations/pydantic-ai"
+      },
+      {
+        "text": "Scalekit 集成",
+        "link": "/mcp/fastmcp/integrations/scalekit"
+      },
+      {
+        "text": "Supabase 集成",
+        "link": "/mcp/fastmcp/integrations/supabase"
+      },
+      {
+        "text": "WorkOS 集成",
+        "link": "/mcp/fastmcp/integrations/workos"
+      }
+    ]
+  },
+  {
+    "text": "交互应用",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "应用概览",
+        "link": "/mcp/fastmcp/apps/overview"
+      },
+      {
+        "text": "应用架构",
+        "link": "/mcp/fastmcp/apps/architecture"
+      },
+      {
+        "text": "开发应用",
+        "link": "/mcp/fastmcp/apps/development"
+      },
+      {
+        "text": "应用示例",
+        "link": "/mcp/fastmcp/apps/examples"
+      },
+      {
+        "text": "FastMCPApp",
+        "link": "/mcp/fastmcp/apps/fastmcp-app"
+      },
+      {
+        "text": "生成式界面",
+        "link": "/mcp/fastmcp/apps/generative"
+      },
+      {
+        "text": "自定义 HTML 应用",
+        "link": "/mcp/fastmcp/apps/low-level"
+      },
+      {
+        "text": "交互式工具",
+        "link": "/mcp/fastmcp/apps/prefab"
+      },
+      {
+        "text": "审批",
+        "link": "/mcp/fastmcp/apps/providers/approval"
+      },
+      {
+        "text": "选择器",
+        "link": "/mcp/fastmcp/apps/providers/choice"
+      },
+      {
+        "text": "上传文件",
+        "link": "/mcp/fastmcp/apps/providers/file-upload"
+      },
+      {
+        "text": "表单输入",
+        "link": "/mcp/fastmcp/apps/providers/form"
+      },
+      {
+        "text": "应用快速入门",
+        "link": "/mcp/fastmcp/apps/quickstart"
+      }
+    ]
+  },
+  {
+    "text": "教程",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "用 Python 创建 MCP 服务器",
+        "link": "/mcp/fastmcp/tutorials/create-mcp-server"
+      },
+      {
+        "text": "认识 MCP 协议",
+        "link": "/mcp/fastmcp/tutorials/mcp"
+      },
+      {
+        "text": "让大模型调用 REST API",
+        "link": "/mcp/fastmcp/tutorials/rest-api"
+      }
+    ]
+  },
+  {
+    "text": "扩展模式",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "社区贡献模块",
+        "link": "/mcp/fastmcp/patterns/contrib"
+      }
+    ]
+  },
+  {
+    "text": "设置与常见问题",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "常见问题",
+        "link": "/mcp/fastmcp/more/faq"
+      },
+      {
+        "text": "全局设置",
+        "link": "/mcp/fastmcp/more/settings"
+      }
+    ]
+  },
+  {
+    "text": "开发与发布",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "参与贡献",
+        "link": "/mcp/fastmcp/development/contributing"
+      },
+      {
+        "text": "版本与发布",
+        "link": "/mcp/fastmcp/development/releases"
+      },
+      {
+        "text": "运行测试",
+        "link": "/mcp/fastmcp/development/tests"
+      }
+    ]
+  },
+  {
+    "text": "社区",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "社区项目展示",
+        "link": "/mcp/fastmcp/community/showcase"
+      }
+    ]
+  },
+  {
+    "text": "版本动态",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "4.2.11 变更日志",
+        "link": "/mcp/fastmcp/changelog"
+      },
+      {
+        "text": "4.2.11 更新摘要",
+        "link": "/mcp/fastmcp/updates"
+      }
+    ]
+  }
+]

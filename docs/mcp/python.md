@@ -20,6 +20,8 @@ python client.py
 <<< ../../examples/mcp/requirements.txt
 
 ::: tip 避免混用示例
+使用独立框架时请看 [FastMCP 中文文档与示例](./fastmcp.md)，也可以[直达 FastMCP 中文站](https://fastmcp.cn/getting-started/welcome)。
+
 本教程使用官方包 `mcp` 的 `MCPServer` 和 `Client`。旧文档常见 `mcp.server.fastmcp.FastMCP`、`ClientSession` 与手工 initialize。独立发行的 fastmcp 又有自己的版本。先运行 `python -c "from importlib.metadata import version; print(version('mcp'))"` 核对当前解释器。
 :::
 

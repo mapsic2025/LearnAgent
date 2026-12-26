@@ -1,5 +1,38 @@
 [
   {
+    "text": "FastMCP · Python 框架",
+    "items": [
+      {
+        "text": "FastMCP 4.2.11 中文目录",
+        "link": "/mcp/fastmcp"
+      },
+      {
+        "text": "FastMCP 中文站 ↗",
+        "link": "https://fastmcp.cn/getting-started/welcome"
+      },
+      {
+        "text": "安装与验证",
+        "link": "/mcp/fastmcp/getting-started/installation"
+      },
+      {
+        "text": "快速入门",
+        "link": "/mcp/fastmcp/getting-started/quickstart"
+      },
+      {
+        "text": "通过 MCP 分发 Skills",
+        "link": "/mcp/fastmcp/servers/skills"
+      },
+      {
+        "text": "AWS Cognito",
+        "link": "/mcp/fastmcp/integrations/aws-cognito"
+      },
+      {
+        "text": "Python API 参考",
+        "link": "/mcp/fastmcp#api"
+      }
+    ]
+  },
+  {
     "text": "官方文档 · 中文译本",
     "items": [
       {

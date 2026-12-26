@@ -2,6 +2,8 @@
 
 凌晨值班时，群里有人问：「checkout 的 5xx 告警还在吗？刚才的发布是不是原因？」模型能解释 HTTP 5xx，却不知道你的 AWS 账号里此刻发生了什么。本专题从这条消息开始，带你把**查询事实、解释证据、决定行动**分开。
 
+[FastMCP 中文站](https://fastmcp.cn/getting-started/welcome) · [FastMCP 4.2.11 中文目录与 Python 示例](./fastmcp.md)
+
 [阅读官方文档中文译本](./official.md) · [2026-07-28 协议规范](./official.md#spec) · [历史版本与草案](./official.md#archives)
 
 需要把排障步骤交给智能体反复使用？参见[什么时候用 Skills，什么时候用 MCP](../skills/compare.md)。

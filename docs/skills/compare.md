@@ -27,6 +27,8 @@
 
 Skill 可以调用网络 API，MCP 也可以提供提示模板。是否联网、有没有脚本，都不足以决定选哪一个。看你要复用的是操作流程、服务接口，还是两者。
 
+FastMCP 4.2 支持[通过 MCP 分发 Skills](../mcp/fastmcp/servers/skills.md)。服务器提供技能清单和文件，宿主决定何时加载。
+
 ## 从 AWS 告警走一遍
 
 1. 打开[Python 模拟 CloudWatch 实验](../mcp/python.md)，让 MCP 客户端查看服务实际提供的工具和参数。先用模拟数据练习。

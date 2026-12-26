@@ -18,6 +18,10 @@
 4. [AWS 服务选择](docs/mcp/aws.md) · [IAM](docs/mcp/iam.md) · [5xx 演练](docs/mcp/incident.md)
 5. [运维排障](docs/mcp/operations.md) · [官方资料](docs/mcp/sources.md)
 
+### FastMCP
+
+[中文站](https://fastmcp.cn/getting-started/welcome) · [FastMCP 4.2.11 中文译文与版本说明](docs/mcp/fastmcp.md) · [Python 示例](https://mapsic2025.github.io/LearnAgent/mcp/fastmcp.html)
+
 ### MCP 官方文档中文译本
 
 [在线阅读中英对照](https://mapsic2025.github.io/LearnAgent/mcp/official.html) · [译文目录](docs/mcp/official.md) · [上游许可](MCP-LICENSE)
