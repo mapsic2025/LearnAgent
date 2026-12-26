@@ -4,6 +4,8 @@
 
 [阅读官方文档中文译本](./official.md) · [2026-07-28 协议规范](./official.md#spec) · [历史版本与草案](./official.md#archives)
 
+需要把排障步骤交给智能体反复使用？参见[什么时候用 Skills，什么时候用 MCP](../skills/compare.md)。
+
 ## 一次调用中谁负责什么
 
 MCP（Model Context Protocol，模型上下文协议）规定 AI 应用如何发现外部能力、取回上下文并调用工具。它用 JSON-RPC 2.0 表达请求、结果和错误。写一个符合约定的服务后，不同宿主就有机会复用它。

@@ -1,0 +1,65 @@
+[
+  {
+    "text": "01 开始学习",
+    "items": [
+      {
+        "text": "专题三 · Agent Skills",
+        "link": "/skills/intro"
+      },
+      {
+        "text": "什么是 Agent Skills",
+        "link": "/skills/home"
+      },
+      {
+        "text": "什么时候用 Skills，什么时候用 MCP",
+        "link": "/skills/compare"
+      },
+      {
+        "text": "快速入门：让智能体掷骰子",
+        "link": "/skills/quickstart"
+      },
+      {
+        "text": "支持 Agent Skills 的客户端",
+        "link": "/skills/clients"
+      }
+    ]
+  },
+  {
+    "text": "02 编写与测试",
+    "items": [
+      {
+        "text": "Agent Skills 格式规范",
+        "link": "/skills/specification"
+      },
+      {
+        "text": "编写技能的最佳实践",
+        "link": "/skills/best-practices"
+      },
+      {
+        "text": "在技能中使用脚本",
+        "link": "/skills/using-scripts"
+      },
+      {
+        "text": "如何优化技能描述",
+        "link": "/skills/optimizing-descriptions"
+      },
+      {
+        "text": "如何评估技能的输出质量",
+        "link": "/skills/evaluating-skills"
+      }
+    ]
+  },
+  {
+    "text": "03 实践与集成",
+    "items": [
+      {
+        "text": "JumpServer 实战：复核访问权限",
+        "link": "/skills/jumpserver"
+      },
+      {
+        "text": "为智能体添加 Skills 支持",
+        "link": "/skills/adding-skills-support"
+      }
+    ]
+  }
+]

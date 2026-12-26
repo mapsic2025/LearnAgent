@@ -4,6 +4,10 @@
 
 在线阅读 [LearnAgent](https://mapsic2025.github.io/LearnAgent/)。
 
+## 专题三 · Agent Skills
+
+[在线手册](https://mapsic2025.github.io/LearnAgent/skills/intro.html) · [官方文档中文编译与许可](docs/skills/intro.md) · [Skills 与 MCP 选型](docs/skills/compare.md) · [JumpServer 实例](docs/skills/jumpserver.md) · [离线复核技能](examples/skills/access-review/SKILL.md)
+
 ## 专题二 · MCP、Python 与 AWS
 
 以 CloudWatch 告警为例，从五版协议差异到只读接入。以 2026-07-28 为基线，正文按章标注官方出处。

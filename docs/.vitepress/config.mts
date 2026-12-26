@@ -1,11 +1,12 @@
 import { defineConfig } from 'vitepress'
 import translations from './translations.json'
+import skills from './skills.json'
 import mcp from './mcp.json'
 import sidebar from './sidebar.json'
 
 export default defineConfig({
   title: 'LearnAgent',
-  description: 'DevOps 工程师的 Agent 学习手册，含 Orca、MCP 五版对照、Python 与 AWS 实验。',
+  description: 'DevOps 工程师的 Agent 学习手册，含 Orca、Agent Skills、MCP 五版对照、Python 与 AWS 实验。',
   lang: 'zh-CN',
   base: '/LearnAgent/',
   head: [['link', { rel: 'icon', href: '/LearnAgent/mark.svg' }]],
@@ -14,7 +15,9 @@ export default defineConfig({
     nav: [
       { text: 'Orca 手册', link: '/orca/intro', activeMatch: '^/orca/' },
       { text: 'MCP 手册', link: '/mcp/intro', activeMatch: '^/mcp/' },
+      { text: 'Skills 手册', link: '/skills/intro', activeMatch: '^/skills/' },
       { text: '动手实验', items: [
+        {text: 'Skills · JumpServer', link: '/skills/jumpserver'},
         {text: 'Orca · 健康检查', link: '/orca/lab'},
         {text: 'MCP · 五版对照', link: '/mcp/versions'},
         {text: 'Python · 告警服务', link: '/mcp/python'},
@@ -22,7 +25,7 @@ export default defineConfig({
       ] },
       { text: 'GitHub', link: 'https://github.com/mapsic2025/LearnAgent' }
     ],
-    sidebar: {'/orca/':sidebar, '/mcp/zh/':translations, '/mcp/':mcp}, outline: { level: [2,3], label: '本页目录' },
+    sidebar: {'/skills/':skills, '/orca/':sidebar, '/mcp/zh/':translations, '/mcp/':mcp}, outline: { level: [2,3], label: '本页目录' },
     docFooter: {prev:'上一篇',next:'下一篇'},
     sidebarMenuLabel: '全书目录', returnToTopLabel: '回到顶部',
     darkModeSwitchLabel:'主题', lightModeSwitchTitle:'切换到浅色',darkModeSwitchTitle:'切换到深色',

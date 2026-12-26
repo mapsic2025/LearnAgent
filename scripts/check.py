@@ -38,13 +38,17 @@ for page, doc in pages.items():
             errors.append((page,link))
 
 nav = Path('docs/.vitepress')
-for sidebar in ('sidebar', 'mcp', 'translations'):
+for sidebar in ('sidebar', 'mcp', 'translations', 'skills'):
     for group in json.loads((nav / (sidebar + '.json')).read_text()):
         for item in group['items']:
             link = urlsplit(item['link'])
             doc = pages[prefix + link.path[1:] + '.html']
             assert not link.fragment or link.fragment in doc.ids, item
 
+skill_pages = {k for k in pages if k.startswith(prefix+'skills/')}
+assert len(skill_pages) == 12
+assert len({url for page in skill_pages for url in pages[page].links
+            if url.startswith('https://github.com/agentskills/agentskills/blob/83021e2') and url.endswith('.mdx')}) == 9
 translated = {k for k in pages if k.startswith(prefix+'mcp/zh/')}
 directory = pages[prefix+'mcp/official.html']
 assert len(translated) == 368
