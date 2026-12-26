@@ -1,0 +1,128 @@
+[
+  {
+    "text": "01 入门指南",
+    "items": [
+      {
+        "text": "认识 Orca",
+        "link": "/orca/intro"
+      },
+      {
+        "text": "安装与升级",
+        "link": "/orca/install"
+      },
+      {
+        "text": "第一次并行运行三个 Agent",
+        "link": "/orca/first"
+      }
+    ],
+    "collapsed": false
+  },
+  {
+    "text": "02 DevOps 实验室",
+    "items": [
+      {
+        "text": "实验一 · 修复健康检查",
+        "link": "/orca/lab"
+      },
+      {
+        "text": "实验二 · 定时巡检",
+        "link": "/orca/automation"
+      },
+      {
+        "text": "从 Orca 自身的 CI 学发布",
+        "link": "/orca/ci"
+      }
+    ],
+    "collapsed": false
+  },
+  {
+    "text": "03 工作区与配置",
+    "items": [
+      {
+        "text": "工作树、项目与会话",
+        "link": "/orca/workspace"
+      },
+      {
+        "text": "orca.yaml 与文件共享",
+        "link": "/orca/config"
+      },
+      {
+        "text": "环境变量与密钥",
+        "link": "/orca/secrets"
+      }
+    ],
+    "collapsed": false
+  },
+  {
+    "text": "04 Agent 与日常使用",
+    "items": [
+      {
+        "text": "选择助手与交互方式",
+        "link": "/orca/agents"
+      },
+      {
+        "text": "历史、用量与工具接入",
+        "link": "/orca/sessions"
+      },
+      {
+        "text": "终端、文件与浏览器",
+        "link": "/orca/editor"
+      }
+    ],
+    "collapsed": false
+  },
+  {
+    "text": "05 评审与交付",
+    "items": [
+      {
+        "text": "从差异到合并请求",
+        "link": "/orca/review"
+      },
+      {
+        "text": "五种常用操作",
+        "link": "/orca/recipes"
+      }
+    ],
+    "collapsed": false
+  },
+  {
+    "text": "06 远程与自动化",
+    "items": [
+      {
+        "text": "本机、SSH、WSL 与服务器",
+        "link": "/orca/remote"
+      },
+      {
+        "text": "CLI 命令与多助手编排",
+        "link": "/orca/cli"
+      },
+      {
+        "text": "Bot、连接器与授权",
+        "link": "/orca/bots"
+      }
+    ],
+    "collapsed": false
+  },
+  {
+    "text": "07 扩展、治理与排障",
+    "items": [
+      {
+        "text": "通知与移动端",
+        "link": "/orca/mobile"
+      },
+      {
+        "text": "设置、隐私与插件",
+        "link": "/orca/governance"
+      },
+      {
+        "text": "按症状排查",
+        "link": "/orca/trouble"
+      },
+      {
+        "text": "中英对照索引与许可",
+        "link": "/orca/sources"
+      }
+    ],
+    "collapsed": false
+  }
+]
