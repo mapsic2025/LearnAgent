@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>理解 MCP 授权 | LearnAgent</title>
+    <meta name="description" content="DevOps 工程师的 Agent 学习手册，含 Orca、MCP 五版对照、Python 与 AWS 实验。">
+    <meta name="generator" content="VitePress v1.6.4">
+    <link rel="preload stylesheet" href="/LearnAgent/assets/style.BcNxscUK.css" as="style">
+    <link rel="preload stylesheet" href="/LearnAgent/vp-icons.css" as="style">
+    
+    <script type="module" src="/LearnAgent/assets/app.CSxSbMcq.js"></script>
+    <link rel="preload" href="/LearnAgent/assets/inter-roman-latin.Di8DUHzh.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="modulepreload" href="/LearnAgent/assets/chunks/theme.BPbtHOp2.js">
+    <link rel="modulepreload" href="/LearnAgent/assets/chunks/framework.B3-UceDD.js">
+    <link rel="modulepreload" href="/LearnAgent/assets/chunks/tools-vs-code-invoke.TXFAIlVS.js">
+    <link rel="modulepreload" href="/LearnAgent/assets/mcp_zh_docs_2025-06-18_tutorials_security_authorization.md.DoBLqniq.lean.js">
+    <link rel="icon" href="/LearnAgent/mark.svg">
+    <script id="check-dark-mode">(()=>{const e=localStorage.getItem("vitepress-theme-appearance")||"auto",a=window.matchMedia("(prefers-color-scheme: dark)").matches;(!e||e==="auto"?a:e==="dark")&&document.documentElement.classList.add("dark")})();</script>
+    <script id="check-mac-os">document.documentElement.classList.toggle("mac",/Mac|iPhone|iPod|iPad/i.test(navigator.platform));</script>
+  </head>
+  <body>
+    <div id="app"><div class="Layout" data-v-5d98c3a5><!--[--><!--]--><!--[--><span tabindex="-1" data-v-0b0ada53></span><a href="#VPContent" class="VPSkipLink visually-hidden" data-v-0b0ada53>Skip to content</a><!--]--><!----><header class="VPNav" data-v-5d98c3a5 data-v-ae24b3ad><div class="VPNavBar" data-v-ae24b3ad data-v-6aa21345><div class="wrapper" data-v-6aa21345><div class="container" data-v-6aa21345><div class="title" data-v-6aa21345><div class="VPNavBarTitle has-sidebar" data-v-6aa21345 data-v-1168a8e4><a class="title" href="/LearnAgent/" data-v-1168a8e4><!--[--><!--]--><!--[--><img class="VPImage logo" src="/LearnAgent/mark.svg" alt data-v-8426fc1a><!--]--><span data-v-1168a8e4>LearnAgent</span><!--[--><!--]--></a></div></div><div class="content" data-v-6aa21345><div class="content-body" data-v-6aa21345><!--[--><!--]--><div class="VPNavBarSearch search" data-v-6aa21345><!--[--><!----><div id="local-search"><button type="button" class="DocSearch DocSearch-Button" aria-label="搜索手册"><span class="DocSearch-Button-Container"><span class="vp-icon DocSearch-Search-Icon"></span><span class="DocSearch-Button-Placeholder">搜索手册</span></span><span class="DocSearch-Button-Keys"><kbd class="DocSearch-Button-Key"></kbd><kbd class="DocSearch-Button-Key">K</kbd></span></button></div><!--]--></div><nav aria-labelledby="main-nav-aria-label" class="VPNavBarMenu menu" data-v-6aa21345 data-v-dc692963><span id="main-nav-aria-label" class="visually-hidden" data-v-dc692963> Main Navigation </span><!--[--><!--[--><a class="VPLink link VPNavBarMenuLink" href="/LearnAgent/orca/intro.html" tabindex="0" data-v-dc692963 data-v-e56f3d57><!--[--><span data-v-e56f3d57>Orca 手册</span><!--]--></a><!--]--><!--[--><a class="VPLink link VPNavBarMenuLink active" href="/LearnAgent/mcp/intro.html" tabindex="0" data-v-dc692963 data-v-e56f3d57><!--[--><span data-v-e56f3d57>MCP 手册</span><!--]--></a><!--]--><!--[--><div class="VPFlyout VPNavBarMenuGroup" data-v-dc692963 data-v-cf11d7a2><button type="button" class="button" aria-haspopup="true" aria-expanded="false" data-v-cf11d7a2><span class="text" data-v-cf11d7a2><!----><span data-v-cf11d7a2>动手实验</span><span class="vpi-chevron-down text-icon" data-v-cf11d7a2></span></span></button><div class="menu" data-v-cf11d7a2><div class="VPMenu" data-v-cf11d7a2 data-v-b98bc113><div class="items" data-v-b98bc113><!--[--><!--[--><div class="VPMenuLink" data-v-b98bc113 data-v-35975db6><a class="VPLink link" href="/LearnAgent/orca/lab.html" data-v-35975db6><!--[--><span data-v-35975db6>Orca · 健康检查</span><!--]--></a></div><!--]--><!--[--><div class="VPMenuLink" data-v-b98bc113 data-v-35975db6><a class="VPLink link" href="/LearnAgent/mcp/versions.html" data-v-35975db6><!--[--><span data-v-35975db6>MCP · 五版对照</span><!--]--></a></div><!--]--><!--[--><div class="VPMenuLink" data-v-b98bc113 data-v-35975db6><a class="VPLink link" href="/LearnAgent/mcp/python.html" data-v-35975db6><!--[--><span data-v-35975db6>Python · 告警服务</span><!--]--></a></div><!--]--><!--[--><div class="VPMenuLink" data-v-b98bc113 data-v-35975db6><a class="VPLink link" href="/LearnAgent/mcp/incident.html" data-v-35975db6><!--[--><span data-v-35975db6>AWS · 5xx 排障</span><!--]--></a></div><!--]--><!--]--></div><!--[--><!--]--></div></div></div><!--]--><!--[--><a class="VPLink link vp-external-link-icon VPNavBarMenuLink" href="https://github.com/mapsic2025/LearnAgent" target="_blank" rel="noreferrer" tabindex="0" data-v-dc692963 data-v-e56f3d57><!--[--><span data-v-e56f3d57>GitHub</span><!--]--></a><!--]--><!--]--></nav><!----><div class="VPNavBarAppearance appearance" data-v-6aa21345 data-v-6c893767><button class="VPSwitch VPSwitchAppearance" type="button" role="switch" title aria-checked="false" data-v-6c893767 data-v-5337faa4 data-v-1d5665e3><span class="check" data-v-1d5665e3><span class="icon" data-v-1d5665e3><!--[--><span class="vpi-sun sun" data-v-5337faa4></span><span class="vpi-moon moon" data-v-5337faa4></span><!--]--></span></span></button></div><!----><div class="VPFlyout VPNavBarExtra extra" data-v-6aa21345 data-v-bb2aa2f0 data-v-cf11d7a2><button type="button" class="button" aria-haspopup="true" aria-expanded="false" aria-label="extra navigation" data-v-cf11d7a2><span class="vpi-more-horizontal icon" data-v-cf11d7a2></span></button><div class="menu" data-v-cf11d7a2><div class="VPMenu" data-v-cf11d7a2 data-v-b98bc113><!----><!--[--><!--[--><!----><div class="group" data-v-bb2aa2f0><div class="item appearance" data-v-bb2aa2f0><p class="label" data-v-bb2aa2f0>主题</p><div class="appearance-action" data-v-bb2aa2f0><button class="VPSwitch VPSwitchAppearance" type="button" role="switch" title aria-checked="false" data-v-bb2aa2f0 data-v-5337faa4 data-v-1d5665e3><span class="check" data-v-1d5665e3><span class="icon" data-v-1d5665e3><!--[--><span class="vpi-sun sun" data-v-5337faa4></span><span class="vpi-moon moon" data-v-5337faa4></span><!--]--></span></span></button></div></div></div><!----><!--]--><!--]--></div></div></div><!--[--><!--]--><button type="button" class="VPNavBarHamburger hamburger" aria-label="mobile navigation" aria-expanded="false" aria-controls="VPNavScreen" data-v-6aa21345 data-v-e5dd9c1c><span class="container" data-v-e5dd9c1c><span class="top" data-v-e5dd9c1c></span><span class="middle" data-v-e5dd9c1c></span><span class="bottom" data-v-e5dd9c1c></span></span></button></div></div></div></div><div class="divider" data-v-6aa21345><div class="divider-line" data-v-6aa21345></div></div></div><!----></header><div class="VPLocalNav has-sidebar empty" data-v-5d98c3a5 data-v-a6f0e41e><div class="container" data-v-a6f0e41e><button class="menu" aria-expanded="false" aria-controls="VPSidebarNav" data-v-a6f0e41e><span class="vpi-align-left menu-icon" data-v-a6f0e41e></span><span class="menu-text" data-v-a6f0e41e>全书目录</span></button><div class="VPLocalNavOutlineDropdown" style="--vp-vh:0px;" data-v-a6f0e41e data-v-8a42e2b4><button data-v-8a42e2b4>回到顶部</button><!----></div></div></div><aside class="VPSidebar" data-v-5d98c3a5 data-v-319d5ca6><div class="curtain" data-v-319d5ca6></div><nav class="nav" id="VPSidebarNav" aria-labelledby="sidebar-aria-label" tabindex="-1" data-v-319d5ca6><span class="visually-hidden" id="sidebar-aria-label" data-v-319d5ca6> Sidebar Navigation </span><!--[--><!--]--><!--[--><div class="no-transition group" data-v-c40bc020><section class="VPSidebarItem level-0" data-v-c40bc020 data-v-b3fd67f8><div class="item" role="button" tabindex="0" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><h2 class="text" data-v-b3fd67f8>中文译本</h2><!----></div><div class="items" data-v-b3fd67f8><!--[--><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/official.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>全部译文与版本目录</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/intro.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>回到 MCP 专题</p><!--]--></a><!----></div><!----></div><!--]--></div></section></div><div class="no-transition group" data-v-c40bc020><section class="VPSidebarItem level-0 collapsible collapsed" data-v-c40bc020 data-v-b3fd67f8><div class="item" role="button" tabindex="0" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><h2 class="text" data-v-b3fd67f8>2026-07-28 · 使用指南</h2><div class="caret" role="button" aria-label="toggle section" tabindex="0" data-v-b3fd67f8><span class="vpi-chevron-right caret-icon" data-v-b3fd67f8></span></div></div><div class="items" data-v-b3fd67f8><!--[--><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/getting-started/intro.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>什么是模型上下文协议（MCP）？</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/learn/architecture.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>MCP 架构概览</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/learn/server-concepts.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>理解 MCP 服务器</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/learn/client-concepts.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>理解 MCP 客户端</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/learn/versioning.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>协议版本与演进</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/sdk.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>官方 SDK</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/develop/connect-local-servers.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>连接本地 MCP 服务器</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/develop/connect-remote-servers.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>连接远程 MCP 服务器</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/develop/build-server.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>构建 MCP 服务器</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/develop/build-client.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>构建 MCP 客户端</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/develop/clients/client-best-practices.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>客户端最佳实践</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/develop/build-with-agent-skills.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>借助 Agent Skills 开发</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/tools/debugging.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>调试指南</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/tools/inspector.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>MCP Inspector 入门</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/tools/inspector/authorization.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>Inspector 授权流程</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/tools/inspector/cli.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>Inspector 命令行客户端</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/tools/inspector/configuration.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>Inspector 配置与参数</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/tools/inspector/load-testing.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>负载测试</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/tools/inspector/mcpdo.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>mcpdo 连接客户端</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/tools/inspector/protocol-eras.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>Inspector 中的新旧协议</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/tools/inspector/recipes.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>Inspector 操作示例</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/tools/inspector/security.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>Inspector 安全设置</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/tools/inspector/tui.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>Inspector 终端界面</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/tools/inspector/web.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>Inspector 网页客户端</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/tutorials/security/authorization.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>理解 MCP 授权</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/tutorials/security/local-server-security.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>本地服务器安全</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/docs/2026-07-28/tutorials/security/security_best_practices.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>安全最佳实践</p><!--]--></a><!----></div><!----></div><!--]--></div></section></div><div class="no-transition group" data-v-c40bc020><section class="VPSidebarItem level-0 collapsible collapsed" data-v-c40bc020 data-v-b3fd67f8><div class="item" role="button" tabindex="0" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><h2 class="text" data-v-b3fd67f8>2026-07-28 · 协议规范</h2><div class="caret" role="button" aria-label="toggle section" tabindex="0" data-v-b3fd67f8><span class="vpi-chevron-right caret-icon" data-v-b3fd67f8></span></div></div><div class="items" data-v-b3fd67f8><!--[--><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/overview.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>协议规范总览</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/changelog.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>主要变更</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/architecture/overview.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>协议架构</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/basic/overview.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>基础协议概览</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/basic/versioning.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>版本选择与向后兼容</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/basic/transports/overview.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>传输层概览</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/basic/transports/stdio.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>标准输入输出（stdio）</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/basic/transports/streamable-http.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>Streamable HTTP</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/basic/patterns/overview.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>交互模式概览</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/server/overview.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>服务端能力总览</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/server/discover.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>服务发现</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/server/tools.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>工具（Tools）</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/server/resources.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>资源（Resources）</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/server/prompts.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>提示模板（Prompts）</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/basic/authorization/authorization-server-discovery.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>授权服务器发现</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/basic/authorization/client-registration.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>客户端注册</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/basic/authorization/overview.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>授权</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/basic/authorization/security-considerations.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>授权安全注意事项</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/basic/patterns/cancellation.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>取消请求</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/basic/patterns/mrtr.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>多轮往返请求（MRTR）</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/basic/patterns/progress.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>进度通知</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/basic/patterns/subscriptions.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>订阅</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/client/elicitation.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>向用户征询信息（Elicitation）</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/client/roots.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>根目录（Roots）</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/client/sampling.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>采样（Sampling）</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/deprecated.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>已弃用与已移除的功能</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/schema.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>数据结构参考（Schema）</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/server/utilities/caching.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>缓存</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/server/utilities/completion.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>自动补全</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/server/utilities/logging.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>日志</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/zh/specification/2026-07-28/server/utilities/pagination.html" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>分页</p><!--]--></a><!----></div><!----></div><!--]--></div></section></div><div class="no-transition group" data-v-c40bc020><section class="VPSidebarItem level-0" data-v-c40bc020 data-v-b3fd67f8><div class="item" role="button" tabindex="0" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><h2 class="text" data-v-b3fd67f8>其他文档</h2><!----></div><div class="items" data-v-b3fd67f8><!--[--><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/official.html#extensions" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>扩展</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/official.html#registry" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>注册表</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/official.html#archives" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>历史版本与草案</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/official.html#seps" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>协议提案</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/official.html#community" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>社区治理</p><!--]--></a><!----></div><!----></div><div class="VPSidebarItem level-1 is-link" data-v-b3fd67f8><div class="item" data-v-b3fd67f8><div class="indicator" data-v-b3fd67f8></div><a class="VPLink link link" href="/LearnAgent/mcp/official.html#license" data-v-b3fd67f8><!--[--><p class="text" data-v-b3fd67f8>翻译与许可</p><!--]--></a><!----></div><!----></div><!--]--></div></section></div><!--]--><!--[--><!--]--></nav></aside><div class="VPContent has-sidebar" id="VPContent" data-v-5d98c3a5 data-v-1428d186><div class="VPDoc has-sidebar has-aside" data-v-1428d186 data-v-39a288b8><!--[--><!--]--><div class="container" data-v-39a288b8><div class="aside" data-v-39a288b8><div class="aside-curtain" data-v-39a288b8></div><div class="aside-container" data-v-39a288b8><div class="aside-content" data-v-39a288b8><div class="VPDocAside" data-v-39a288b8 data-v-3f215769><!--[--><!--]--><!--[--><!--]--><nav aria-labelledby="doc-outline-aria-label" class="VPDocAsideOutline" data-v-3f215769 data-v-a5bbad30><div class="content" data-v-a5bbad30><div class="outline-marker" data-v-a5bbad30></div><div aria-level="2" class="outline-title" id="doc-outline-aria-label" role="heading" data-v-a5bbad30>本页目录</div><ul class="VPDocOutlineItem root" data-v-a5bbad30 data-v-b933a997><!--[--><!--]--></ul></div></nav><!--[--><!--]--><div class="spacer" data-v-3f215769></div><!--[--><!--]--><!----><!--[--><!--]--><!--[--><!--]--></div></div></div></div><div class="content" data-v-39a288b8><div class="content-container" data-v-39a288b8><!--[--><!--]--><main class="main" data-v-39a288b8><div style="position:relative;" class="vp-doc _LearnAgent_mcp_zh_docs_2025-06-18_tutorials_security_authorization" data-v-39a288b8><div><h1 id="理解-mcp-授权" tabindex="-1">理解 MCP 授权 <a class="header-anchor" href="#理解-mcp-授权" aria-label="Permalink to &quot;理解 MCP 授权&quot;">​</a></h1><p><a href="/LearnAgent/mcp/official.html">译文目录</a>　/　2025-06-18 · 历史版本　/　<a href="https://github.com/modelcontextprotocol/modelcontextprotocol/blob/aa5ff743903c20d5e6af50f16eeb0418705ea063/docs/docs/2025-06-18/tutorials/security/authorization.mdx" target="_blank" rel="noreferrer">英文源文件</a></p><blockquote><p>Understanding Authorization in MCP</p><p>MCP 项目贡献者原作 · LearnAgent 非官方机辅译文 · <a href="/LearnAgent/mcp/official.html#license">许可与校订说明</a></p></blockquote><p>学习如何执行安全授权 MCP 服务器使用 OAuth 2.1 保护敏感资源和操作</p><details class="mcp-en"><summary>英文对照</summary><p>Learn how to implement secure authorization for MCP servers using OAuth 2.1 to protect sensitive resources and operations</p></details><p>模型上下文协议 ( MCP )中的授权保证了对 MCP 服务器暴露的敏感资源和操作的获取。 如果您的 MCP 服务器处理用户数据或行政动作，授权只确保允许用户访问其端点。</p><details class="mcp-en"><summary>英文对照</summary><p>Authorization in the Model Context Protocol (MCP) secures access to sensitive resources and operations exposed by MCP servers. If your MCP server handles user data or administrative actions, authorization ensures only permitted users can access its endpoints.</p></details><p>MCP 使用标准化的授权流在 MCP 客户端和 MCP 服务器之间建立信任。 其设计并不注重于一个特定的授权或身份系统，而是遵循为 OAuth 2.1 所概述的公约。 详情见授权说明。</p><p><a href="https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-13" target="_blank" rel="noreferrer">OAuth 2.1</a> · <a href="/LearnAgent/mcp/zh/specification/2025-06-18/basic/authorization.html">授权</a></p><details class="mcp-en"><summary>英文对照</summary><p>MCP uses standardized authorization flows to build trust between MCP clients and MCP servers. Its design doesn&#39;t focus on one specific authorization or identity system, but rather follows the conventions outlined for OAuth 2.1. For detailed information, see the Authorization specification.</p></details><h2 id="你什么时候使用授权" tabindex="-1">你什么时候使用授权? <a class="header-anchor" href="#你什么时候使用授权" aria-label="Permalink to &quot;你什么时候使用授权?&quot;">​</a></h2><p>虽然 MCP 服务器的授权是可选的，但强烈建议在以下情况下：</p><details class="mcp-en"><summary>英文对照</summary><p>While authorization for MCP servers is optional, it is strongly recommended when:</p></details><p>-您的服务器访问用户特定数据( 电子邮件、 文档、 数据库)</p><details class="mcp-en"><summary>英文对照</summary><p>- Your server accesses user-specific data (emails, documents, databases)</p></details><p>-你需要审计谁做了哪些行动</p><details class="mcp-en"><summary>英文对照</summary><p>- You need to audit who performed which actions</p></details><p>-您的服务器允许访问需要用户同意的其API</p><details class="mcp-en"><summary>英文对照</summary><p>- Your server grants access to its APIs that require user consent</p></details><p>-你为企业环境而建严格进入控制</p><details class="mcp-en"><summary>英文对照</summary><p>- You&#39;re building for enterprise environments with strict access controls</p></details><p>-您想要执行每个用户的费率限制或使用跟踪</p><details class="mcp-en"><summary>英文对照</summary><p>- You want to implement rate limiting or usage tracking per user</p></details><p><strong>提示</strong></p><p>本地 MCP 服务器的授权</p><details class="mcp-en"><summary>英文对照</summary><p>Authorization for Local MCP Servers</p></details><p>对于 MCP 使用 STDIO 传输的服务器，您可以使用直接嵌入 MCP 服务器的第三方库提供的基于环境的证书或证书。 由于一个STDIO型的服务器运行于本地 MCP ，在获取用户证书时，它可以访问一系列灵活的选项，这些用户证书可能或可能不依赖于浏览器内认证和授权流。</p><p><a href="/LearnAgent/mcp/zh/specification/2025-06-18/basic/transports.html">传输协议</a></p><details class="mcp-en"><summary>英文对照</summary><p>For MCP servers using the STDIO transport, you can use environment-based credentials or credentials provided by third-party libraries embedded directly in the MCP server instead. Because a STDIO-built MCP server runs locally, it has access to a range of flexible options when it comes to acquiring user credentials that may or may not rely on in-browser authentication and authorization flows.</p></details><p>OAuth 流量反过来是针对基于HTTP的传输而设计的，其中 MCP 服务器是远程托管的，客户端使用 OAuth 来确定用户被授权访问所说的远程服务器。</p><details class="mcp-en"><summary>英文对照</summary><p>OAuth flows, in turn, are designed for HTTP-based transports where the MCP server is remotely-hosted and the client uses OAuth to establish that a user is authorized to access said remote server.</p></details><h2 id="授权流程-一步一步" tabindex="-1">授权流程：一步一步 <a class="header-anchor" href="#授权流程-一步一步" aria-label="Permalink to &quot;授权流程：一步一步&quot;">​</a></h2><p>让我们来看看当客户端想要连接到您的受保护的 MCP 服务器时会发生什么：</p><details class="mcp-en"><summary>英文对照</summary><p>Let&#39;s walk through what happens when a client wants to connect to your protected MCP server:</p></details><h4 id="初握手势" tabindex="-1">初握手势 <a class="header-anchor" href="#初握手势" aria-label="Permalink to &quot;初握手势&quot;">​</a></h4><p>当您的 MCP 客户端首次尝试连接时，您的服务器会用一个 <code>401 Unauthorized</code> 回复，并告诉客户端在哪里找到授权信息，在保护资源元数据(PRM)文档中捕获到。 文档由 MCP 服务器托管，遵循可预测的路径模式，并在 <code>WWW-Authenticate</code> 页眉内的 <code>resource_metadata</code> 参数中提供给客户端。</p><p><a href="https://datatracker.ietf.org/doc/html/rfc9728" target="_blank" rel="noreferrer">参考链接</a></p><details class="mcp-en"><summary>英文对照</summary><p>When your MCP client first tries to connect, your server responds with a `401 Unauthorized` and tells the client where to find authorization information, captured in a Protected Resource Metadata (PRM) document. The document is hosted by the MCP server, follows a predictable path pattern, and is provided to the client in the `resource_metadata` parameter within the `WWW-Authenticate` header.</p></details><p><em>http</em></p><pre><code>HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Bearer realm=&quot;mcp&quot;,
+  resource_metadata=&quot;https://your-server.com/.well-known/oauth-protected-resource&quot;</code></pre><p>这告诉客户端，需要授权的 MCP 服务器，以及在哪里获得必要的信息以启动授权流。</p><details class="mcp-en"><summary>英文对照</summary><p>This tells the client that authorization is required for the MCP server and where to get the necessary information to kickstart the authorization flow.</p></details><h4 id="保护资源元数据发现" tabindex="-1">保护资源元数据发现 <a class="header-anchor" href="#保护资源元数据发现" aria-label="Permalink to &quot;保护资源元数据发现&quot;">​</a></h4><p>使用URI指向PRM文档，客户端会获取元数据来了解授权服务器，支持范围，以及其它资源信息。 数据一般被封装在JSON blob中，类似于下面的blob.</p><details class="mcp-en"><summary>英文对照</summary><p>With the URI pointer to the PRM document, the client will fetch the metadata to learn about the authorization server, supported scopes, and other resource information. The data is typically encapsulated in a JSON blob, similar to the one below.</p></details><p><em>json</em></p><pre><code>{
+  &quot;resource&quot;: &quot;https://your-server.com/mcp&quot;,
+  &quot;authorization_servers&quot;: [&quot;https://auth.your-server.com&quot;],
+  &quot;scopes_supported&quot;: [&quot;mcp:tools&quot;, &quot;mcp:resources&quot;]
+}</code></pre><p>在 RFC 9728 第3.2节中可以看到一个更全面的例子。</p><p><a href="https://datatracker.ietf.org/doc/html/rfc9728#name-protected-resource-metadata-r" target="_blank" rel="noreferrer">RFC 9728 Section 3.2</a></p><details class="mcp-en"><summary>英文对照</summary><p>You can see a more comprehensive example in RFC 9728 Section 3.2.</p></details><h4 id="授权服务器发现" tabindex="-1">授权服务器发现 <a class="header-anchor" href="#授权服务器发现" aria-label="Permalink to &quot;授权服务器发现&quot;">​</a></h4><p>接下来，客户端通过获取其元数据来发现授权服务器所能做的。 如果PRM文档列出多个授权服务器，客户端可以决定使用哪个。</p><details class="mcp-en"><summary>英文对照</summary><p>Next, the client discovers what the authorization server can do by fetching its metadata. If the PRM document lists more than one authorization server, the client can decide which one to use.</p></details><p>选择授权服务器后，客户端将构建一个标准元数据 URI，并向 OpenID Connect (OIDC) 发现或 OAuth 2.0 Auth 服务器元数据端点发布请求(取决于授权服务器支持)，并检索另一组元数据属性 让它知道完成授权流程所需的终点。</p><p><a href="https://openid.net/specs/openid-connect-discovery-1_0.html" target="_blank" rel="noreferrer">参考链接</a> · <a href="https://datatracker.ietf.org/doc/html/rfc8414" target="_blank" rel="noreferrer">OAuth 2.0 Auth Server Metadata</a></p><details class="mcp-en"><summary>英文对照</summary><p>With an authorization server selected, the client will then construct a standard metadata URI and issue a request to the OpenID Connect (OIDC) Discovery or OAuth 2.0 Auth Server Metadata endpoints (depending on authorization server support) and retrieve another set of metadata properties that will allow it to know the endpoints it needs to complete the authorization flow.</p></details><p><em>json</em></p><pre><code>{
+  &quot;issuer&quot;: &quot;https://auth.your-server.com&quot;,
+  &quot;authorization_endpoint&quot;: &quot;https://auth.your-server.com/authorize&quot;,
+  &quot;token_endpoint&quot;: &quot;https://auth.your-server.com/token&quot;,
+  &quot;registration_endpoint&quot;: &quot;https://auth.your-server.com/register&quot;
+}</code></pre><h4 id="客户端注册" tabindex="-1">客户端注册 <a class="header-anchor" href="#客户端注册" aria-label="Permalink to &quot;客户端注册&quot;">​</a></h4><p>由于所有的元数据都无法通过，客户端现在需要确保它注册在授权服务器上。 此一法可有二义。</p><details class="mcp-en"><summary>英文对照</summary><p>With all the metadata out of the way, the client now needs to make sure that it&#39;s registered with the authorization server. This can be done in two ways.</p></details><p>首先，客户端可以使用给定的授权服务器进行预先注册，在这种情况下，可以拥有它用来完成授权流的嵌入式客户端注册信息。</p><details class="mcp-en"><summary>英文对照</summary><p>First, the client can be pre-registered with a given authorization server, in which case it can have embedded client registration information that it uses to complete the authorization flow.</p></details><p>或者，客户端可以使用动态客户端注册(DCR)在授权服务器中动态注册自己。 后一种情景要求授权服务器支持DCR. 如果授权服务器确实支持 DCR，客户端会向 <code>registration_endpoint</code> 发送请求，并附带其信息：</p><details class="mcp-en"><summary>英文对照</summary><p>Alternatively, the client can use Dynamic Client Registration (DCR) to dynamically register itself with the authorization server. The latter scenario requires the authorization server to support DCR. If the authorization server does support DCR, the client will send a request to the `registration_endpoint` with its information:</p></details><p><em>json</em></p><pre><code>{
+  &quot;client_name&quot;: &quot;My MCP Client&quot;,
+  &quot;redirect_uris&quot;: [&quot;http://localhost:3000/callback&quot;],
+  &quot;grant_types&quot;: [&quot;authorization_code&quot;, &quot;refresh_token&quot;],
+  &quot;response_types&quot;: [&quot;code&quot;]
+}</code></pre><p>如果注册成功，授权服务器将返回带有客户注册信息的 JSON blob。</p><details class="mcp-en"><summary>英文对照</summary><p>If the registration succeeds, the authorization server will return a JSON blob with client registration information.</p></details><p><strong>提示</strong></p><p>无 DCR 或预先注册</p><details class="mcp-en"><summary>英文对照</summary><p>No DCR or Pre-Registration</p></details><p>如果一个 MCP 客户端连接到一个 MCP 服务器，而该服务器不使用支持DCR的授权服务器，且客户端没有预先注册到上述的授权服务器，则客户端开发者有责任为最终用户提供人工输入客户端信息的支付能力。</p><details class="mcp-en"><summary>英文对照</summary><p>In case an MCP client connects to an MCP server that doesn&#39;t use an authorization server that supports DCR and the client is not pre-registered with said authorization server, it&#39;s the responsibility of the client developer to provide an affordance for the end-user to enter client information manually.</p></details><h4 id="用户授权" tabindex="-1">用户授权 <a class="header-anchor" href="#用户授权" aria-label="Permalink to &quot;用户授权&quot;">​</a></h4><p>客户端现在需要打开浏览器到 <code>/authorize</code> 端点，用户可以登录并授予所需的权限。 授权服务器会重新定向回客户端，并带有客户端交换符号的授权码：</p><details class="mcp-en"><summary>英文对照</summary><p>The client will now need to open a browser to the `/authorize` endpoint, where the user can log in and grant the required permissions. The authorization server will then redirect back to the client with an authorization code that the client exchanges for tokens:</p></details><p><em>json</em></p><pre><code>{
+  &quot;access_token&quot;: &quot;eyJhbGciOiJSUzI1NiIs...&quot;,
+  &quot;refresh_token&quot;: &quot;def502...&quot;,
+  &quot;token_type&quot;: &quot;Bearer&quot;,
+  &quot;expires_in&quot;: 3600
+}</code></pre><p>访问符是客户端用来认证请求给 MCP 服务器的功能。 这一步骤遵循了标准 OAuth 2.1 的授权码与PCE公约。</p><p><a href="https://oauth.net/2/grant-types/authorization-code/" target="_blank" rel="noreferrer">参考链接</a></p><details class="mcp-en"><summary>英文对照</summary><p>The access token is what the client will use to authenticate requests to the MCP server. This step follows standard OAuth 2.1 authorization code with PKCE conventions.</p></details><h4 id="正在提出认证请求" tabindex="-1">正在提出认证请求 <a class="header-anchor" href="#正在提出认证请求" aria-label="Permalink to &quot;正在提出认证请求&quot;">​</a></h4><p>最后，客户端可以通过 <code>Authorization</code> 请求头携带访问令牌，向你的 MCP 服务器发起请求。</p><details class="mcp-en"><summary>英文对照</summary><p>Finally, the client can make requests to your MCP server using the access token embedded in the `Authorization` header:</p></details><p><em>http</em></p><pre><code>GET /mcp HTTP/1.1
+Host: your-server.com
+Authorization: Bearer eyJhbGciOiJSUzI1NiIs...</code></pre><p>MCP 服务器需要验证该符，如果该符是有效的，并拥有所需的权限，则处理请求。</p><details class="mcp-en"><summary>英文对照</summary><p>The MCP server will need to validate the token and process the request if the token is valid and has the required permissions.</p></details><h2 id="执行实例" tabindex="-1">执行实例 <a class="header-anchor" href="#执行实例" aria-label="Permalink to &quot;执行实例&quot;">​</a></h2><p>为了从实际实施开始，我们将使用一个在Docker容器内托管的Keycloak授权服务器。 Keycloak是一个开源授权服务器，可以方便地在当地部署，用于测试和实验。</p><p><a href="https://www.keycloak.org/" target="_blank" rel="noreferrer">Keycloak</a></p><details class="mcp-en"><summary>英文对照</summary><p>To get started with a practical implementation, we will use a Keycloak authorization server hosted in a Docker container. Keycloak is an open-source authorization server that can be easily deployed locally for testing and experimentation.</p></details><p>确保您下载并安装 Docker 桌面。 我们需要它来部署 Keycloak在我们的开发机器上。</p><p><a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noreferrer">Docker Desktop</a></p><details class="mcp-en"><summary>英文对照</summary><p>Make sure that you download and install Docker Desktop. We will need it to deploy Keycloak on our development machine.</p></details><h3 id="keycloak-设置" tabindex="-1">Keycloak 设置 <a class="header-anchor" href="#keycloak-设置" aria-label="Permalink to &quot;Keycloak 设置&quot;">​</a></h3><p>从您的终端应用程序中运行以下命令以启动 Keycloak 容器：</p><details class="mcp-en"><summary>英文对照</summary><p>From your terminal application, run the following command to start the Keycloak container:</p></details><p><em>bash</em></p><pre><code>docker run -p 127.0.0.1:8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak start-dev</code></pre><p>此命令将本地拉 Keycloak 容器图像，并拖动基本配置。 它将在端口运行 <code>8080</code> ，并有一个有 <code>admin</code> 密码的 <code>admin</code> 用户。</p><details class="mcp-en"><summary>英文对照</summary><p>This command will pull the Keycloak container image locally and bootstrap the basic configuration. It will run on port `8080` and have an `admin` user with `admin` password.</p></details><p><strong>警告</strong></p><p>不用于生产</p><details class="mcp-en"><summary>英文对照</summary><p>Not for Production</p></details><p>以上配置可能适合测试和实验;然而，你不应该在生产中使用。 参考配置 Keycloak 制作指南，以了解如何在需要可靠性、安全和高可用性的情况下部署授权服务器的更多细节。</p><p><a href="https://www.keycloak.org/server/configuration-production" target="_blank" rel="noreferrer">参考链接</a></p><details class="mcp-en"><summary>英文对照</summary><p>The configuration above may be suitable for testing and experimentation; however, you should never use it in production. Refer to the Configuring Keycloak for production guide for additional details on how to deploy the authorization server for scenarios that require reliability, security, and high availability.</p></details><p>您可以从浏览器访问 Keycloak 授权服务器 <code>http://localhost:8080</code> 。</p><details class="mcp-en"><summary>英文对照</summary><p>You will be able to access the Keycloak authorization server from your browser at `http://localhost:8080`.</p></details><p><img src="/LearnAgent/mcp-images/tutorial-authorization/keycloak-browser.png" alt="示意图"></p><p>在使用默认配置运行时，Keycloak已经支持了我们需要的许多能力 MCP 服务器，包括动态客户端注册。 您可以通过查看 OIDC 配置来检查此功能，可用时间为：</p><details class="mcp-en"><summary>英文对照</summary><p>When running with the default configuration, Keycloak will already support many of the capabilities that we need for MCP servers, including Dynamic Client Registration. You can check this by looking at the OIDC configuration, available at:</p></details><p><em>http</em></p><pre><code>http://localhost:8080/realms/master/.well-known/openid-configuration</code></pre><p>我们还需要建立Keycloak，以支持我们的范围，并允许我们的东道主(本地机器)动态地注册客户，因为默认政策限制了匿名动态客户注册。</p><details class="mcp-en"><summary>英文对照</summary><p>We will also need to set up Keycloak to support our scopes and allow our host (local machine) to dynamically register clients, as the default policies restrict anonymous dynamic client registration.</p></details><p>前往Keycloak仪表板中的客户范围，并创建一个新的 <code>mcp:tools</code> 范围。 我们将利用这个来访问我们 MCP 服务器上的所有工具。</p><details class="mcp-en"><summary>英文对照</summary><p>Go to Client scopes in the Keycloak dashboard and create a new `mcp:tools` scope. We will use this to access all of the tools on our MCP server.</p></details><p><img src="/LearnAgent/mcp-images/tutorial-authorization/keycloak-scopes.png" alt="示意图"></p><p>创建范围后，请确保您指定它的类型为默认，并在符号范围切换中翻转了“ 包含”，因为此是用于符号验证。</p><details class="mcp-en"><summary>英文对照</summary><p>After creating the scope, make sure that you assign its type to Default and have flipped the Include in token scope switch, as this will be needed for token validation.</p></details><p>现在，我们还要为我们发行的Keycloak的纪念品安排一个观众。 观众对配置很重要，因为它将预定目的地直接嵌入已发行的访问符中。 这有助于您的 MCP 服务器验证它得到的符号其实是用于它的，而不是一些其他的API. 这是避免象征性通过假想的关键。</p><details class="mcp-en"><summary>英文对照</summary><p>Let&#39;s now also set up an audience for our Keycloak-issued tokens. An audience is important to configure because it embeds the intended destination directly into the issued access token. This helps your MCP server to verify that the token it got was actually meant for it rather than some other API. This is key to help avoid token passthrough scenarios.</p></details><p>要做到这一点，请打开您的客户端范围 <code>mcp:tools</code> 并点击 Mappers，然后配置一个新的映射器。 选择观众。</p><details class="mcp-en"><summary>英文对照</summary><p>To do this, open your `mcp:tools` client scope and click on Mappers, followed by Configure a new mapper. Select Audience.</p></details><p><img src="/LearnAgent/mcp-images/tutorial-authorization/scope-add-audience.gif" alt="示意图"></p><p>用于名称，使用 <code>audience-config</code> . 添加包含自定义的观众的值，设置为 <code>http://localhost:3000</code> 。 这将是我们的测试服务器的URI.</p><details class="mcp-en"><summary>英文对照</summary><p>For Name, use `audience-config`. Add a value for Included Custom Audience, set to `http://localhost:3000`. This will be the URI of our test server.</p></details><p><strong>警告</strong></p><p>不用于生产</p><details class="mcp-en"><summary>英文对照</summary><p>Not for Production</p></details><p>以上观众配置是用于测试的。 对于制作设想方案，需要额外的设置和配置，以确保受众对已发行的代币受到适当的限制。 具体而言，受众需要基于客户端传递的资源参数，而不是固定值。</p><details class="mcp-en"><summary>英文对照</summary><p>The audience configuration above is meant for testing. For production scenarios, additional set-up and configuration will be required to ensure that audiences are properly constrained for issued tokens. Specifically, the audience needs to be based on the resource parameter passed from the client, not a fixed value.</p></details><p>现在，导航到客户端，然后客户端注册，然后托管主机。 禁用客户端 URIs 必需匹配设置，并添加您正在测试的主机。 您可以通过运行 Linux 或 macOS 上的 <code>ifconfig</code> 命令，或者在 Windows 上的 <code>ipconfig</code> 获得当前主机IP. 您可以通过查看键盘日志来查看您需要添加的IP地址，以表示一条看起来像 <code>Failed to verify remote host : 192.168.215.1</code> 的行。 请检查date=中的日期值 (帮助) IP地址与您的主机相关。 这可能是一个桥梁网络根据你的插座设置。</p><details class="mcp-en"><summary>英文对照</summary><p>Now, navigate to Clients, then Client registration, and then Trusted Hosts. Disable the Client URIs Must Match setting and add the hosts from which you&#39;re testing. You can get your current host IP by running the `ifconfig` command on Linux or macOS, or `ipconfig` on Windows. You can see the IP address you need to add by looking at the keycloak logs for a line that looks like `Failed to verify remote host : 192.168.215.1`. Check that the IP address is associated with your host. This may be for a bridge network depending on your docker setup.</p></details><p><img src="/LearnAgent/mcp-images/tutorial-authorization/keycloak-client.gif" alt="示意图"></p><p><strong>警告</strong></p><p>获取主机</p><details class="mcp-en"><summary>英文对照</summary><p>Getting the Host</p></details><p>如果您正在从容器运行 Keycloak，您也可以在容器日志中看到终端的IP。</p><details class="mcp-en"><summary>英文对照</summary><p>If you are running Keycloak from a container, you will also be able to see the host IP from the Terminal in the container logs.</p></details><p>最后，我们需要注册一个新的客户端，我们可以与 MCP 服务器本身一起与Keycloak交谈，以进行像象征性的内向检查。 这样做：</p><p><a href="https://oauth.net/2/token-introspection/" target="_blank" rel="noreferrer">token introspection</a></p><details class="mcp-en"><summary>英文对照</summary><p>Lastly, we need to register a new client that we can use with the MCP server itself to talk to Keycloak for things like token introspection. To do that:</p></details><ol><li>转到客户端。</li></ol><details class="mcp-en"><summary>英文对照</summary><p>1. Go to Clients.</p></details><ol><li>点击创建客户端。</li></ol><details class="mcp-en"><summary>英文对照</summary><p>1. Click Create client.</p></details><ol><li>给您的客户端一个唯一的客户端ID，然后点击 Next。</li></ol><details class="mcp-en"><summary>英文对照</summary><p>1. Give your client a unique Client ID and click Next.</p></details><ol><li>启用客户端认证并单击下一个。</li></ol><details class="mcp-en"><summary>英文对照</summary><p>1. Enable Client authentication and click Next.</p></details><ol><li>点击保存。</li></ol><details class="mcp-en"><summary>英文对照</summary><p>1. Click Save.</p></details><p>值得指出的是，象征性的回顾只是验证器号的现有方法之一。 也可以在独立图书馆的帮助下完成这项工作，这些图书馆是针对每种语言和平台的。</p><details class="mcp-en"><summary>英文对照</summary><p>Worth noting that token introspection is just _one of_ the available approaches to validate tokens. This can also be done with the help of standalone libraries, specific to each language and platform.</p></details><p>打开客户端细节后，前往Census并注意客户端机密。</p><details class="mcp-en"><summary>英文对照</summary><p>When you open the client details, go to Credentials and take note of the Client Secret.</p></details><p><img src="/LearnAgent/mcp-images/tutorial-authorization/keycloak-client-auth.gif" alt="示意图"></p><p><strong>警告</strong></p><p>处理机密</p><details class="mcp-en"><summary>英文对照</summary><p>Handling Secrets</p></details><p>绝不直接将客户资格嵌入到您的代码中。 我们建议使用环境变量或专门解决方案进行秘密存储。</p><details class="mcp-en"><summary>英文对照</summary><p>Never embed client credentials directly in your code. We recommend using environment variables or specialized solutions for secret storage.</p></details><p>配置了 Keycloak，每次授权流被触发，您的 MCP 服务器都会收到这样的一个符号：</p><details class="mcp-en"><summary>英文对照</summary><p>With Keycloak configured, every time the authorization flow is triggered, your MCP server will receive a token like this:</p></details><p><em>text</em></p><pre><code>eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI1TjcxMGw1WW5MWk13WGZ1VlJKWGtCS3ZZMzZzb3JnRG5scmlyZ2tlTHlzIn0.eyJleHAiOjE3NTU1NDA4MTcsImlhdCI6MTc1NTU0MDc1NywiYXV0aF90aW1lIjoxNzU1NTM4ODg4LCJqdGkiOiJvbnJ0YWM6YjM0MDgwZmYtODQwNC02ODY3LTgxYmUtMTIzMWI1MDU5M2E4IiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgwL3JlYWxtcy9tYXN0ZXIiLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0OjMwMDAiLCJzdWIiOiIzM2VkNmM2Yi1jNmUwLTQ5MjgtYTE2MS1mMmY2OWM3YTAzYjkiLCJ0eXAiOiJCZWFyZXIiLCJhenAiOiI3OTc1YTViNi04YjU5LTRhODUtOWNiYS04ZmFlYmRhYjg5NzQiLCJzaWQiOiI4ZjdlYzI3Ni0zNThmLTRjY2MtYjMxMy1kYjA4MjkwZjM3NmYiLCJzY29wZSI6Im1jcDp0b29scyJ9.P5xCRtXORly0R0EXjyqRCUx-z3J4uAOWNAvYtLPXroykZuVCCJ-K1haiQSwbURqfsVOMbL7jiV-sD6miuPzI1tmKOkN_Yct0Vp-azvj7U5rEj7U6tvPfMkg2Uj_jrIX0KOskyU2pVvGZ-5BgqaSvwTEdsGu_V3_E0xDuSBq2uj_wmhqiyTFm5lJ1WkM3Hnxxx1_AAnTj7iOKMFZ4VCwMmk8hhSC7clnDauORc0sutxiJuYUZzxNiNPkmNeQtMCGqWdP1igcbWbrfnNXhJ6NswBOuRbh97_QraET3hl-CNmyS6C72Xc0aOwR_uJ7xVSBTD02OaQ1JA6kjCATz30kGYg</code></pre><p>解码器，它会看起来像这样：</p><details class="mcp-en"><summary>英文对照</summary><p>Decoded, it will look like this:</p></details><p><em>json</em></p><pre><code>{
+  &quot;alg&quot;: &quot;RS256&quot;,
+  &quot;typ&quot;: &quot;JWT&quot;,
+  &quot;kid&quot;: &quot;5N710l5YnLZMwXfuVRJXkBKvY36sorgDnlrirgkeLys&quot;
+}.{
+  &quot;exp&quot;: 1755540817,
+  &quot;iat&quot;: 1755540757,
+  &quot;auth_time&quot;: 1755538888,
+  &quot;jti&quot;: &quot;onrtac:b34080ff-8404-6867-81be-1231b50593a8&quot;,
+  &quot;iss&quot;: &quot;http://localhost:8080/realms/master&quot;,
+  &quot;aud&quot;: &quot;http://localhost:3000&quot;,
+  &quot;sub&quot;: &quot;33ed6c6b-c6e0-4928-a161-f2f69c7a03b9&quot;,
+  &quot;typ&quot;: &quot;Bearer&quot;,
+  &quot;azp&quot;: &quot;7975a5b6-8b59-4a85-9cba-8faebdab8974&quot;,
+  &quot;sid&quot;: &quot;8f7ec276-358f-4ccc-b313-db08290f376f&quot;,
+  &quot;scope&quot;: &quot;mcp:tools&quot;
+}.[Signature]</code></pre><p><strong>警告</strong></p><p>内置观众</p><details class="mcp-en"><summary>英文对照</summary><p>Embedded Audience</p></details><p>注意嵌入在符文中的 <code>aud</code> 权利主张——目前设定为测试服务器的URI MCP ，从我们之前配置的范围推断出来。 这对于我们实施以验证这一点将具有重要意义。</p><details class="mcp-en"><summary>英文对照</summary><p>Notice the `aud` claim embedded in the token - it&#39;s currently set to be the URI of the test MCP server and it&#39;s inferred from the scope that we&#39;ve previously configured. This will be important in our implementation to validate.</p></details><h3 id="mcp-服务器设置" tabindex="-1">MCP 服务器设置 <a class="header-anchor" href="#mcp-服务器设置" aria-label="Permalink to &quot;MCP 服务器设置&quot;">​</a></h3><p>我们现在将建立我们的 MCP 服务器，使用本地运行的Keycloak授权服务器。 根据你编程语言偏好，可以使用其中之一支持 MCP SDKs.</p><p><a href="/LearnAgent/mcp/zh/docs/2025-06-18/sdk.html">官方 SDK</a></p><details class="mcp-en"><summary>英文对照</summary><p>We will now set up our MCP server to use the locally-running Keycloak authorization server. Depending on your programming language preference, you can use one of the supported MCP SDKs.</p></details><p>为了测试的目的，我们将创建一个极其简单的 MCP 服务器，它暴露出两个工具——一个用于添加，另一个用于乘法。 服务器需要授权才能访问这些设备。</p><details class="mcp-en"><summary>英文对照</summary><p>For our testing purposes, we will create an extremely simple MCP server that exposes two tools - one for addition and another for multiplication. The server will require authorization to access these.</p></details><h4 id="typescript" tabindex="-1">TypeScript <a class="header-anchor" href="#typescript" aria-label="Permalink to &quot;TypeScript&quot;">​</a></h4><p>在样本库中可以看到完整的 TypeScript 项目。</p><p><a href="https://github.com/localden/min-ts-mcp-auth" target="_blank" rel="noreferrer">sample repository</a></p><details class="mcp-en"><summary>英文对照</summary><p>You can see the complete TypeScript project in the sample repository.</p></details><p>在运行下面的代码之前，确保您有一个 <code>.env</code> 文件，其内容如下：</p><details class="mcp-en"><summary>英文对照</summary><p>Prior to running the code below, ensure that you have a `.env` file with the following content:</p></details><p><em>env</em></p><pre><code># Server host/port
+HOST=localhost
+PORT=3000
+
+# Auth server location
+AUTH_HOST=localhost
+AUTH_PORT=8080
+AUTH_REALM=master
+
+# Keycloak OAuth client credentials
+OAUTH_CLIENT_ID=&lt;YOUR_SERVER_CLIENT_ID&gt;
+OAUTH_CLIENT_SECRET=&lt;YOUR_SERVER_CLIENT_SECRET&gt;</code></pre><p><code>OAUTH_CLIENT_ID</code> 和 <code>OAUTH_CLIENT_SECRET</code> 与我们早些时候创建的 MCP 服务器客户端相关联。</p><details class="mcp-en"><summary>英文对照</summary><p>`OAUTH_CLIENT_ID` and `OAUTH_CLIENT_SECRET` are associated with the MCP server client we created earlier.</p></details><p>除了执行 MCP 授权规范外，下面的服务器还通过Keycloak进行符号内置检查，以确保它从客户端收到的符号是有效的。 亦可进行基本记录，方便您判断任何问题。</p><details class="mcp-en"><summary>英文对照</summary><p>In addition to implementing the MCP authorization specification, the server below also does token introspection via Keycloak to make sure that the token it receives from the client is valid. It also implements basic logging to allow you to easily diagnose any issues.</p></details><p><em>typescript</em></p><pre><code>import &quot;dotenv/config&quot;;
+import express from &quot;express&quot;;
+import { randomUUID } from &quot;node:crypto&quot;;
+import { McpServer } from &quot;@modelcontextprotocol/sdk/server/mcp.js&quot;;
+import { StreamableHTTPServerTransport } from &quot;@modelcontextprotocol/sdk/server/streamableHttp.js&quot;;
+import { isInitializeRequest } from &quot;@modelcontextprotocol/sdk/types.js&quot;;
+import { z } from &quot;zod&quot;;
+import cors from &quot;cors&quot;;
+import {
+  mcpAuthMetadataRouter,
+  getOAuthProtectedResourceMetadataUrl,
+} from &quot;@modelcontextprotocol/sdk/server/auth/router.js&quot;;
+import { requireBearerAuth } from &quot;@modelcontextprotocol/sdk/server/auth/middleware/bearerAuth.js&quot;;
+import { OAuthMetadata } from &quot;@modelcontextprotocol/sdk/shared/auth.js&quot;;
+import { checkResourceAllowed } from &quot;@modelcontextprotocol/sdk/shared/auth-utils.js&quot;;
+const CONFIG = {
+  host: process.env.HOST || &quot;localhost&quot;,
+  port: Number(process.env.PORT) || 3000,
+  auth: {
+    host: process.env.AUTH_HOST || process.env.HOST || &quot;localhost&quot;,
+    port: Number(process.env.AUTH_PORT) || 8080,
+    realm: process.env.AUTH_REALM || &quot;master&quot;,
+    clientId: process.env.OAUTH_CLIENT_ID || &quot;mcp-server&quot;,
+    clientSecret: process.env.OAUTH_CLIENT_SECRET || &quot;&quot;,
+  },
+};
+
+function createOAuthUrls() {
+  const authBaseUrl = new URL(
+    `http://${CONFIG.auth.host}:${CONFIG.auth.port}/realms/${CONFIG.auth.realm}/`,
+  );
+  return {
+    issuer: authBaseUrl.toString(),
+    introspection_endpoint: new URL(
+      &quot;protocol/openid-connect/token/introspect&quot;,
+      authBaseUrl,
+    ).toString(),
+    authorization_endpoint: new URL(
+      &quot;protocol/openid-connect/auth&quot;,
+      authBaseUrl,
+    ).toString(),
+    token_endpoint: new URL(
+      &quot;protocol/openid-connect/token&quot;,
+      authBaseUrl,
+    ).toString(),
+  };
+}
+
+function createRequestLogger() {
+  return (req: any, res: any, next: any) =&gt; {
+    const start = Date.now();
+    res.on(&quot;finish&quot;, () =&gt; {
+      const ms = Date.now() - start;
+      console.log(
+        `${req.method} ${req.originalUrl} -&gt; ${res.statusCode} ${ms}ms`,
+      );
+    });
+    next();
+  };
+}
+
+const app = express();
+
+app.use(
+  express.json({
+    verify: (req: any, _res, buf) =&gt; {
+      req.rawBody = buf?.toString() ?? &quot;&quot;;
+    },
+  }),
+);
+
+app.use(
+  cors({
+    origin: &quot;*&quot;,
+    exposedHeaders: [&quot;Mcp-Session-Id&quot;],
+  }),
+);
+
+app.use(createRequestLogger());
+
+const mcpServerUrl = new URL(`http://${CONFIG.host}:${CONFIG.port}`);
+const oauthUrls = createOAuthUrls();
+
+const oauthMetadata: OAuthMetadata = {
+  ...oauthUrls,
+  response_types_supported: [&quot;code&quot;],
+};
+
+const tokenVerifier = {
+  verifyAccessToken: async (token: string) =&gt; {
+    const endpoint = oauthMetadata.introspection_endpoint;
+
+    if (!endpoint) {
+      console.error(&quot;[auth] no introspection endpoint in metadata&quot;);
+      throw new Error(&quot;No token verification endpoint available in metadata&quot;);
+    }
+
+    const params = new URLSearchParams({
+      token: token,
+      client_id: CONFIG.auth.clientId,
+    });
+
+    if (CONFIG.auth.clientSecret) {
+      params.set(&quot;client_secret&quot;, CONFIG.auth.clientSecret);
+    }
+
+    let response: Response;
+    try {
+      response = await fetch(endpoint, {
+        method: &quot;POST&quot;,
+        headers: {
+          &quot;Content-Type&quot;: &quot;application/x-www-form-urlencoded&quot;,
+        },
+        body: params.toString(),
+      });
+    } catch (e) {
+      console.error(&quot;[auth] introspection fetch threw&quot;, e);
+      throw e;
+    }
+
+    if (!response.ok) {
+      const txt = await response.text();
+      console.error(&quot;[auth] introspection non-OK&quot;, { status: response.status });
+
+      try {
+        const obj = JSON.parse(txt);
+        console.log(JSON.stringify(obj, null, 2));
+      } catch {
+        console.error(txt);
+      }
+      throw new Error(`Invalid or expired token: ${txt}`);
+    }
+
+    let data: any;
+    try {
+      data = await response.json();
+    } catch (e) {
+      const txt = await response.text();
+      console.error(&quot;[auth] failed to parse introspection JSON&quot;, {
+        error: String(e),
+        body: txt,
+      });
+      throw e;
+    }
+
+    if (data.active === false) {
+      throw new Error(&quot;Inactive token&quot;);
+    }
+
+    if (!data.aud) {
+      throw new Error(&quot;Resource indicator (aud) missing&quot;);
+    }
+
+    const audiences: string[] = Array.isArray(data.aud) ? data.aud : [data.aud];
+    const allowed = audiences.some((a) =&gt;
+      checkResourceAllowed({
+        requestedResource: a,
+        configuredResource: mcpServerUrl,
+      }),
+    );
+    if (!allowed) {
+      throw new Error(
+        `None of the provided audiences are allowed. Expected ${mcpServerUrl}, got: ${audiences.join(&quot;, &quot;)}`,
+      );
+    }
+
+    return {
+      token,
+      clientId: data.client_id,
+      scopes: data.scope ? data.scope.split(&quot; &quot;) : [],
+      expiresAt: data.exp,
+    };
+  },
+};
+app.use(
+  mcpAuthMetadataRouter({
+    oauthMetadata,
+    resourceServerUrl: mcpServerUrl,
+    scopesSupported: [&quot;mcp:tools&quot;],
+    resourceName: &quot;MCP Demo Server&quot;,
+  }),
+);
+
+const authMiddleware = requireBearerAuth({
+  verifier: tokenVerifier,
+  requiredScopes: [],
+  resourceMetadataUrl: getOAuthProtectedResourceMetadataUrl(mcpServerUrl),
+});
+
+const transports: { [sessionId: string]: StreamableHTTPServerTransport } = {};
+
+function createMcpServer() {
+  const server = new McpServer({
+    name: &quot;example-server&quot;,
+    version: &quot;1.0.0&quot;,
+  });
+
+  server.registerTool(
+    &quot;add&quot;,
+    {
+      title: &quot;Addition Tool&quot;,
+      description: &quot;Add two numbers together&quot;,
+      inputSchema: {
+        a: z.number().describe(&quot;First number to add&quot;),
+        b: z.number().describe(&quot;Second number to add&quot;),
+      },
+    },
+    async ({ a, b }) =&gt; ({
+      content: [{ type: &quot;text&quot;, text: `${a} + ${b} = ${a + b}` }],
+    }),
+  );
+
+  server.registerTool(
+    &quot;multiply&quot;,
+    {
+      title: &quot;Multiplication Tool&quot;,
+      description: &quot;Multiply two numbers together&quot;,
+      inputSchema: {
+        x: z.number().describe(&quot;First number to multiply&quot;),
+        y: z.number().describe(&quot;Second number to multiply&quot;),
+      },
+    },
+    async ({ x, y }) =&gt; ({
+      content: [{ type: &quot;text&quot;, text: `${x} × ${y} = ${x * y}` }],
+    }),
+  );
+
+  return server;
+}
+
+const mcpPostHandler = async (req: express.Request, res: express.Response) =&gt; {
+  const sessionId = req.headers[&quot;mcp-session-id&quot;] as string | undefined;
+  let transport: StreamableHTTPServerTransport;
+
+  if (sessionId &amp;&amp; transports[sessionId]) {
+    transport = transports[sessionId];
+  } else if (!sessionId &amp;&amp; isInitializeRequest(req.body)) {
+    transport = new StreamableHTTPServerTransport({
+      sessionIdGenerator: () =&gt; randomUUID(),
+      onsessioninitialized: (sessionId) =&gt; {
+        transports[sessionId] = transport;
+      },
+    });
+
+    transport.onclose = () =&gt; {
+      if (transport.sessionId) {
+        delete transports[transport.sessionId];
+      }
+    };
+
+    const server = createMcpServer();
+    await server.connect(transport);
+  } else {
+    res.status(400).json({
+      jsonrpc: &quot;2.0&quot;,
+      error: {
+        code: -32000,
+        message: &quot;Bad Request: No valid session ID provided&quot;,
+      },
+      id: null,
+    });
+    return;
+  }
+
+  await transport.handleRequest(req, res, req.body);
+};
+
+const handleSessionRequest = async (
+  req: express.Request,
+  res: express.Response,
+) =&gt; {
+  const sessionId = req.headers[&quot;mcp-session-id&quot;] as string | undefined;
+  if (!sessionId || !transports[sessionId]) {
+    res.status(400).send(&quot;Invalid or missing session ID&quot;);
+    return;
+  }
+
+  const transport = transports[sessionId];
+  await transport.handleRequest(req, res);
+};
+
+app.post(&quot;/&quot;, authMiddleware, mcpPostHandler);
+app.get(&quot;/&quot;, authMiddleware, handleSessionRequest);
+app.delete(&quot;/&quot;, authMiddleware, handleSessionRequest);
+
+app.listen(CONFIG.port, CONFIG.host, () =&gt; {
+  console.log(`🚀 MCP Server running on ${mcpServerUrl.origin}`);
+  console.log(`📡 MCP endpoint available at ${mcpServerUrl.origin}`);
+  console.log(
+    `🔐 OAuth metadata available at ${getOAuthProtectedResourceMetadataUrl(mcpServerUrl)}`,
+  );
+});</code></pre><p>启动服务器后，可通过提供 MCP 服务端点，将它添加到 Visual Studio Code 等 MCP 客户端中。</p><details class="mcp-en"><summary>英文对照</summary><p>When you run the server, you can add it to your MCP client, such as Visual Studio Code, by providing the MCP server endpoint.</p></details><p>关于 TypeScript 中实施 MCP 服务器的更多细节，参见 TypeScript SDK文档。</p><p><a href="https://github.com/modelcontextprotocol/typescript-sdk" target="_blank" rel="noreferrer">TypeScript SDK documentation</a></p><details class="mcp-en"><summary>英文对照</summary><p>For more details about implementing MCP servers in TypeScript, refer to the TypeScript SDK documentation.</p></details><h4 id="python" tabindex="-1">Python <a class="header-anchor" href="#python" aria-label="Permalink to &quot;Python&quot;">​</a></h4><p>在样本库中可以看到完整的 Python 项目。</p><p><a href="https://github.com/modelcontextprotocol/python-sdk/tree/main/examples/servers/simple-auth" target="_blank" rel="noreferrer">sample repository</a></p><details class="mcp-en"><summary>英文对照</summary><p>You can see the complete Python project in the sample repository.</p></details><p>为了简化授权交互，在 Python 情景中，我们依赖 FastMCP . 围绕授权的许多公约，如端点和符号验证逻辑，在语言上是一致的，但有些提供了将它们纳入生产设想的更简单的方法。</p><p><a href="https://gofastmcp.com/getting-started/welcome" target="_blank" rel="noreferrer">FastMCP</a></p><details class="mcp-en"><summary>英文对照</summary><p>To simplify our authorization interaction, in Python scenarios we rely on FastMCP. Many of the conventions around authorization, like the endpoints and token validation logic, are consistent across languages, but some offer simpler ways of integrating them in production scenarios.</p></details><p>在写入实际服务器之前，我们需要在 <code>config.py</code> 中设置配置——内容完全基于您的本地服务器设置：</p><details class="mcp-en"><summary>英文对照</summary><p>Prior to writing the actual server, we need to set up our configuration in `config.py` - the contents are entirely based on your local server setup:</p></details><p><em>python</em></p><pre><code>&quot;&quot;&quot;Configuration settings for the MCP auth server.&quot;&quot;&quot;
+
+import os
+from typing import Optional
+
+
+class Config:
+    &quot;&quot;&quot;Configuration class that loads from environment variables with sensible defaults.&quot;&quot;&quot;
+
+    # Server settings
+    HOST: str = os.getenv(&quot;HOST&quot;, &quot;localhost&quot;)
+    PORT: int = int(os.getenv(&quot;PORT&quot;, &quot;3000&quot;))
+
+    # Auth server settings
+    AUTH_HOST: str = os.getenv(&quot;AUTH_HOST&quot;, &quot;localhost&quot;)
+    AUTH_PORT: int = int(os.getenv(&quot;AUTH_PORT&quot;, &quot;8080&quot;))
+    AUTH_REALM: str = os.getenv(&quot;AUTH_REALM&quot;, &quot;master&quot;)
+
+    # OAuth client settings
+    OAUTH_CLIENT_ID: str = os.getenv(&quot;OAUTH_CLIENT_ID&quot;, &quot;mcp-server&quot;)
+    OAUTH_CLIENT_SECRET: str = os.getenv(&quot;OAUTH_CLIENT_SECRET&quot;, &quot;UO3rmozkFFkXr0QxPTkzZ0LMXDidIikB&quot;)
+
+    # Server settings
+    MCP_SCOPE: str = os.getenv(&quot;MCP_SCOPE&quot;, &quot;mcp:tools&quot;)
+    OAUTH_STRICT: bool = os.getenv(&quot;OAUTH_STRICT&quot;, &quot;false&quot;).lower() in (&quot;true&quot;, &quot;1&quot;, &quot;yes&quot;)
+    TRANSPORT: str = os.getenv(&quot;TRANSPORT&quot;, &quot;streamable-http&quot;)
+
+    @property
+    def server_url(self) -&gt; str:
+        &quot;&quot;&quot;Build the server URL.&quot;&quot;&quot;
+        return f&quot;http://{self.HOST}:{self.PORT}&quot;
+
+    @property
+    def auth_base_url(self) -&gt; str:
+        &quot;&quot;&quot;Build the auth server base URL.&quot;&quot;&quot;
+        return f&quot;http://{self.AUTH_HOST}:{self.AUTH_PORT}/realms/{self.AUTH_REALM}/&quot;
+
+    def validate(self) -&gt; None:
+        &quot;&quot;&quot;Validate configuration.&quot;&quot;&quot;
+        if self.TRANSPORT not in [&quot;sse&quot;, &quot;streamable-http&quot;]:
+            raise ValueError(f&quot;Invalid transport: {self.TRANSPORT}. Must be &#39;sse&#39; or &#39;streamable-http&#39;&quot;)
+
+
+# Global configuration instance
+config = Config()</code></pre><p>服务器的操作如下：</p><details class="mcp-en"><summary>英文对照</summary><p>The server implementation is as follows:</p></details><p><em>python</em></p><pre><code>import datetime
+import logging
+from typing import Any
+
+from pydantic import AnyHttpUrl
+
+from mcp.server.auth.settings import AuthSettings
+from mcp.server.fastmcp.server import FastMCP
+
+from .config import config
+from .token_verifier import IntrospectionTokenVerifier
+
+logger = logging.getLogger(__name__)
+
+
+def create_oauth_urls() -&gt; dict[str, str]:
+    &quot;&quot;&quot;Create OAuth URLs based on configuration (Keycloak-style).&quot;&quot;&quot;
+    from urllib.parse import urljoin
+
+    auth_base_url = config.auth_base_url
+
+    return {
+        &quot;issuer&quot;: auth_base_url,
+        &quot;introspection_endpoint&quot;: urljoin(auth_base_url, &quot;protocol/openid-connect/token/introspect&quot;),
+        &quot;authorization_endpoint&quot;: urljoin(auth_base_url, &quot;protocol/openid-connect/auth&quot;),
+        &quot;token_endpoint&quot;: urljoin(auth_base_url, &quot;protocol/openid-connect/token&quot;),
+    }
+
+
+def create_server() -&gt; FastMCP:
+    &quot;&quot;&quot;Create and configure the FastMCP server.&quot;&quot;&quot;
+
+    config.validate()
+
+    oauth_urls = create_oauth_urls()
+
+    token_verifier = IntrospectionTokenVerifier(
+        introspection_endpoint=oauth_urls[&quot;introspection_endpoint&quot;],
+        server_url=config.server_url,
+        client_id=config.OAUTH_CLIENT_ID,
+        client_secret=config.OAUTH_CLIENT_SECRET,
+    )
+
+    app = FastMCP(
+        name=&quot;MCP Resource Server&quot;,
+        instructions=&quot;Resource Server that validates tokens via Authorization Server introspection&quot;,
+        host=config.HOST,
+        port=config.PORT,
+        debug=True,
+        streamable_http_path=&quot;/&quot;,
+        token_verifier=token_verifier,
+        auth=AuthSettings(
+            issuer_url=AnyHttpUrl(oauth_urls[&quot;issuer&quot;]),
+            required_scopes=[config.MCP_SCOPE],
+            resource_server_url=AnyHttpUrl(config.server_url),
+        ),
+    )
+
+    @app.tool()
+    async def add_numbers(a: float, b: float) -&gt; dict[str, Any]:
+        &quot;&quot;&quot;
+        Add two numbers together.
+        This tool demonstrates basic arithmetic operations with OAuth authentication.
+
+        Args:
+            a: The first number to add
+            b: The second number to add
+        &quot;&quot;&quot;
+        result = a + b
+        return {
+            &quot;operation&quot;: &quot;addition&quot;,
+            &quot;operand_a&quot;: a,
+            &quot;operand_b&quot;: b,
+            &quot;result&quot;: result,
+            &quot;timestamp&quot;: datetime.datetime.now().isoformat()
+        }
+
+    @app.tool()
+    async def multiply_numbers(x: float, y: float) -&gt; dict[str, Any]:
+        &quot;&quot;&quot;
+        Multiply two numbers together.
+        This tool demonstrates basic arithmetic operations with OAuth authentication.
+
+        Args:
+            x: The first number to multiply
+            y: The second number to multiply
+        &quot;&quot;&quot;
+        result = x * y
+        return {
+            &quot;operation&quot;: &quot;multiplication&quot;,
+            &quot;operand_x&quot;: x,
+            &quot;operand_y&quot;: y,
+            &quot;result&quot;: result,
+            &quot;timestamp&quot;: datetime.datetime.now().isoformat()
+        }
+
+    return app
+
+
+def main() -&gt; int:
+    &quot;&quot;&quot;
+    Run the MCP Resource Server.
+
+    This server:
+    - Provides RFC 9728 Protected Resource Metadata
+    - Validates tokens via Authorization Server introspection
+    - Serves MCP tools requiring authentication
+
+    Configuration is loaded from config.py and environment variables.
+    &quot;&quot;&quot;
+    logging.basicConfig(level=logging.INFO)
+
+    try:
+        config.validate()
+        oauth_urls = create_oauth_urls()
+
+    except ValueError as e:
+        logger.error(&quot;Configuration error: %s&quot;, e)
+        return 1
+
+    try:
+        mcp_server = create_server()
+
+        logger.info(&quot;Starting MCP Server on %s:%s&quot;, config.HOST, config.PORT)
+        logger.info(&quot;Authorization Server: %s&quot;, oauth_urls[&quot;issuer&quot;])
+        logger.info(&quot;Transport: %s&quot;, config.TRANSPORT)
+
+        mcp_server.run(transport=config.TRANSPORT)
+        return 0
+
+    except Exception:
+        logger.exception(&quot;Server error&quot;)
+        return 1
+
+
+if __name__ == &quot;__main__&quot;:
+    exit(main())</code></pre><p>最后，符号验证逻辑完全委托给 <code>token_verifier.py</code> ，确保我们能使用Keycloak内检终点来验证任何证书文物的有效性。</p><details class="mcp-en"><summary>英文对照</summary><p>Lastly, the token verification logic is delegated entirely to `token_verifier.py`, ensuring that we can use the Keycloak introspection endpoint to verify the validity of any credential artifacts</p></details><p><em>python</em></p><pre><code>&quot;&quot;&quot;Token verifier implementation using OAuth 2.0 Token Introspection (RFC 7662).&quot;&quot;&quot;
+
+import logging
+from typing import Any
+
+from mcp.server.auth.provider import AccessToken, TokenVerifier
+from mcp.shared.auth_utils import check_resource_allowed, resource_url_from_server_url
+
+logger = logging.getLogger(__name__)
+
+
+class IntrospectionTokenVerifier(TokenVerifier):
+    &quot;&quot;&quot;Token verifier that uses OAuth 2.0 Token Introspection (RFC 7662).
+    &quot;&quot;&quot;
+
+    def __init__(
+        self,
+        introspection_endpoint: str,
+        server_url: str,
+        client_id: str,
+        client_secret: str,
+    ):
+        self.introspection_endpoint = introspection_endpoint
+        self.server_url = server_url
+        self.client_id = client_id
+        self.client_secret = client_secret
+        self.resource_url = resource_url_from_server_url(server_url)
+
+    async def verify_token(self, token: str) -&gt; AccessToken | None:
+        &quot;&quot;&quot;Verify token via introspection endpoint.&quot;&quot;&quot;
+        import httpx
+
+        if not self.introspection_endpoint.startswith((&quot;https://&quot;, &quot;http://localhost&quot;, &quot;http://127.0.0.1&quot;)):
+            return None
+
+        timeout = httpx.Timeout(10.0, connect=5.0)
+        limits = httpx.Limits(max_connections=10, max_keepalive_connections=5)
+
+        async with httpx.AsyncClient(
+            timeout=timeout,
+            limits=limits,
+            verify=True,
+        ) as client:
+            try:
+                form_data = {
+                    &quot;token&quot;: token,
+                    &quot;client_id&quot;: self.client_id,
+                    &quot;client_secret&quot;: self.client_secret,
+                }
+                headers = {&quot;Content-Type&quot;: &quot;application/x-www-form-urlencoded&quot;}
+
+                response = await client.post(
+                    self.introspection_endpoint,
+                    data=form_data,
+                    headers=headers,
+                )
+
+                if response.status_code != 200:
+                    return None
+
+                data = response.json()
+                if not data.get(&quot;active&quot;, False):
+                    return None
+
+                if not self._validate_resource(data):
+                    return None
+
+                return AccessToken(
+                    token=token,
+                    client_id=data.get(&quot;client_id&quot;, &quot;unknown&quot;),
+                    scopes=data.get(&quot;scope&quot;, &quot;&quot;).split() if data.get(&quot;scope&quot;) else [],
+                    expires_at=data.get(&quot;exp&quot;),
+                    resource=data.get(&quot;aud&quot;),  # Include resource in token
+                )
+
+            except Exception as e:
+                return None
+
+    def _validate_resource(self, token_data: dict[str, Any]) -&gt; bool:
+        &quot;&quot;&quot;Validate token was issued for this resource server.
+
+        Rules:
+        - Reject if &#39;aud&#39; missing.
+        - Accept if any audience entry matches the derived resource URL.
+        - Supports string or list forms per JWT spec.
+        &quot;&quot;&quot;
+        if not self.server_url or not self.resource_url:
+            return False
+
+        aud: list[str] | str | None = token_data.get(&quot;aud&quot;)
+        if isinstance(aud, list):
+            return any(self._is_valid_resource(a) for a in aud)
+        if isinstance(aud, str):
+            return self._is_valid_resource(aud)
+        return False
+
+    def _is_valid_resource(self, resource: str) -&gt; bool:
+        &quot;&quot;&quot;Check if the given resource matches our server.&quot;&quot;&quot;
+        return check_resource_allowed(self.resource_url, resource)</code></pre><p>详见 Python SDK文档。</p><p><a href="https://github.com/modelcontextprotocol/python-sdk" target="_blank" rel="noreferrer">Python SDK documentation</a></p><details class="mcp-en"><summary>英文对照</summary><p>For more details, see the Python SDK documentation.</p></details><h4 id="c" tabindex="-1">C# <a class="header-anchor" href="#c" aria-label="Permalink to &quot;C\#&quot;">​</a></h4><p>您可以在样本库中看到完整的C#项目。</p><p><a href="https://github.com/localden/min-cs-mcp-auth" target="_blank" rel="noreferrer">sample repository</a></p><details class="mcp-en"><summary>英文对照</summary><p>You can see the complete C# project in the sample repository.</p></details><p>要在您的 MCP 服务器中使用 MCP C# SDK设置授权，可以依靠标准的ASP.NET Core构建器模式。 与其使用Keycloak提供的内置端点，不如使用内置的ASP.NET核心能力进行符号验证。</p><details class="mcp-en"><summary>英文对照</summary><p>To set up authorization in your MCP server using the MCP C# SDK, you can lean on the standard ASP.NET Core builder pattern. Instead of using the introspection endpoint provided by Keycloak, we will use built-in ASP.NET Core capabilities for token validation.</p></details><p><em>csharp</em></p><pre><code>using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using ModelContextProtocol.AspNetCore.Authentication;
+using ProtectedMcpServer.Tools;
+using System.Security.Claims;
+
+var builder = WebApplication.CreateBuilder(args);
+
+var serverUrl = &quot;http://localhost:3000/&quot;;
+var authorizationServerUrl = &quot;http://localhost:8080/realms/master/&quot;;
+
+builder.Services.AddAuthentication(options =&gt;
+{
+    options.DefaultChallengeScheme = McpAuthenticationDefaults.AuthenticationScheme;
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options =&gt;
+{
+    options.Authority = authorizationServerUrl;
+    var normalizedServerAudience = serverUrl.TrimEnd(&#39;/&#39;);
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidIssuer = authorizationServerUrl,
+        ValidAudiences = new[] { normalizedServerAudience, serverUrl },
+        AudienceValidator = (audiences, securityToken, validationParameters) =&gt;
+        {
+            if (audiences == null) return false;
+            foreach (var aud in audiences)
+            {
+                if (string.Equals(aud.TrimEnd(&#39;/&#39;), normalizedServerAudience, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+    };
+
+    options.RequireHttpsMetadata = false; // Set to true in production
+
+    options.Events = new JwtBearerEvents
+    {
+        OnTokenValidated = context =&gt;
+        {
+            var name = context.Principal?.Identity?.Name ?? &quot;unknown&quot;;
+            var email = context.Principal?.FindFirstValue(&quot;preferred_username&quot;) ?? &quot;unknown&quot;;
+            Console.WriteLine($&quot;Token validated for: {name} ({email})&quot;);
+            return Task.CompletedTask;
+        },
+        OnAuthenticationFailed = context =&gt;
+        {
+            Console.WriteLine($&quot;Authentication failed: {context.Exception.Message}&quot;);
+            return Task.CompletedTask;
+        },
+    };
+})
+.AddMcp(options =&gt;
+{
+    options.ResourceMetadata = new()
+    {
+        Resource = new Uri(serverUrl),
+        ResourceDocumentation = new Uri(&quot;https://docs.example.com/api/math&quot;),
+        AuthorizationServers = { new Uri(authorizationServerUrl) },
+        ScopesSupported = [&quot;mcp:tools&quot;]
+    };
+});
+
+builder.Services.AddAuthorization();
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddMcpServer()
+    .WithTools&lt;MathTools&gt;()
+    .WithHttpTransport();
+
+var app = builder.Build();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapMcp().RequireAuthorization();
+
+Console.WriteLine($&quot;Starting MCP server with authorization at {serverUrl}&quot;);
+Console.WriteLine($&quot;Using Keycloak server at {authorizationServerUrl}&quot;);
+Console.WriteLine($&quot;Protected Resource Metadata URL: {serverUrl}.well-known/oauth-protected-resource&quot;);
+Console.WriteLine(&quot;Exposed Math tools: Add, Multiply&quot;);
+Console.WriteLine(&quot;Press Ctrl+C to stop the server&quot;);
+
+app.Run(serverUrl);</code></pre><p>更多详情请参见C# SDK文档。</p><p><a href="https://github.com/modelcontextprotocol/csharp-sdk" target="_blank" rel="noreferrer">C# SDK documentation</a></p><details class="mcp-en"><summary>英文对照</summary><p>For more details, see the C# SDK documentation.</p></details><h2 id="测试-mcp-服务器" tabindex="-1">测试 MCP 服务器 <a class="header-anchor" href="#测试-mcp-服务器" aria-label="Permalink to &quot;测试 MCP 服务器&quot;">​</a></h2><p>为了测试目的，我们将使用Visual Studio代码，但任何支持 MCP 的客户端和新的授权规范都将符合。</p><p><a href="https://code.visualstudio.com" target="_blank" rel="noreferrer">Visual Studio Code</a></p><details class="mcp-en"><summary>英文对照</summary><p>For testing purposes, we will be using Visual Studio Code, but any client that supports MCP and the new authorization specification will fit.</p></details><p>按&lt;kbd&gt;Cmd&lt;/kbd&gt;+&lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;P&lt;/kbd&gt;并选择 MCP :添加服务器。. 选择 HTTP 并输入 <code>http://localhost:3000</code> . 给服务器一个在Visual Studio代码内使用的独特名称。 <code>mcp.json</code> 这样的条目你现在应该看到：</p><details class="mcp-en"><summary>英文对照</summary><p>Press &lt;kbd&gt;Cmd&lt;/kbd&gt; + &lt;kbd&gt;Shift&lt;/kbd&gt; + &lt;kbd&gt;P&lt;/kbd&gt; and select MCP: Add server.... Select HTTP and enter `http://localhost:3000`. Give the server a unique name to be used inside Visual Studio Code. In `mcp.json` you should now see an entry like this:</p></details><p><em>json</em></p><pre><code>&quot;my-mcp-server-18676652&quot;: {
+  &quot;url&quot;: &quot;http://localhost:3000&quot;,
+  &quot;type&quot;: &quot;http&quot;
+}</code></pre><p>连接时，将带您到浏览器，在那里，您将被提示同意Visual Studio代码，并可以访问 <code>mcp:tools</code> 范围。</p><details class="mcp-en"><summary>英文对照</summary><p>On connection, you will be taken to the browser, where you will be prompted to consent to Visual Studio Code having access to the `mcp:tools` scope.</p></details><p><img src="/LearnAgent/mcp-images/tutorial-authorization/keycloak-vscode.png" alt="示意图"></p><p>同意后，您将会看到服务器条目上方所列工具 <code>mcp.json</code> 。</p><details class="mcp-en"><summary>英文对照</summary><p>After consenting, you will see the tools listed right above the server entry in `mcp.json`.</p></details><p><img src="/LearnAgent/mcp-images/tutorial-authorization/tools-vs-code.png" alt="示意图"></p><p>您可以在聊天视图中以 <code>#</code> 签名帮助下，引用单个工具。</p><details class="mcp-en"><summary>英文对照</summary><p>You will be able to invoke individual tools with the help of the `#` sign in the chat view.</p></details><p><img src="/LearnAgent/mcp-images/tutorial-authorization/tools-vs-code-invoke.png" alt="示意图"></p><h2 id="常见的陷阱和如何避免它们" tabindex="-1">常见的陷阱和如何避免它们 <a class="header-anchor" href="#常见的陷阱和如何避免它们" aria-label="Permalink to &quot;常见的陷阱和如何避免它们&quot;">​</a></h2><p>综合安全指导，包括攻击媒介、减缓战略以及执行最佳做法，确保通过安全最佳做法加以解读。 下文列举了几个关键问题。</p><p><a href="/LearnAgent/mcp/zh/docs/2025-06-18/tutorials/security/security_best_practices.html">安全最佳实践</a></p><details class="mcp-en"><summary>英文对照</summary><p>For comprehensive security guidance, including attack vectors, mitigation strategies, and implementation best practices, make sure to read through Security Best Practices. A few key issues are called out below.</p></details><p>-不要自己执行符号验证或授权逻辑。 使用现成的，经过充分测试的，安全的图书馆来进行像象征性的验证或授权决定之类的事情。 做一切从头到尾，意味着你更有可能不正确地执行一些事情，除非你是一个安全专家。</p><details class="mcp-en"><summary>英文对照</summary><p>- Do not implement token validation or authorization logic by yourself. Use off-the-shelf, well-tested, and secure libraries for things like token validation or authorization decisions. Doing everything from scratch means that you&#39;re more likely to implement things incorrectly unless you are a security expert.</p></details><ul><li>使用短寿命的进入符。 根据使用的授权服务器，此设置可能适合自定义。 我们建议不要使用长寿的代币——如果恶意演员偷盗，他们就能维持更长的接触时间。</li></ul><details class="mcp-en"><summary>英文对照</summary><p>- Use short-lived access tokens. Depending on the authorization server used, this setting might be customizable. We recommend to not use long-lived tokens - if a malicious actor steals them, they will be able to maintain their access for longer periods.</p></details><ul><li>总是验证器号。 只是因为你的服务器收到一个令牌，并不意味着令牌是有效的，或它是为了你的服务器。 总是验证您的 MCP 服务器从客户端得到的匹配所需限制的功能。</li></ul><details class="mcp-en"><summary>英文对照</summary><p>- Always validate tokens. Just because your server received a token does not mean that the token is valid or that it&#39;s meant for your server. Always verify that what your MCP server is getting from the client matches the required constraints.</p></details><ul><li>将信物存放在安全加密的存储室里 在某些情况下，可能需要缓存服务器侧的符号。 如果情况如此，请确保存储有正确的访问控制，并且不能轻易被进入您的服务器的恶意方从中过滤出来。 您还应执行强力缓存拆迁政策，以确保您的 MCP 服务器不会重新使用过期或无效的代币。</li></ul><details class="mcp-en"><summary>英文对照</summary><p>- Store tokens in secure, encrypted storage. In certain scenarios, you might need to cache tokens server-side. If that is the case, ensure that the storage has the right access controls and cannot be easily exfiltrated by malicious parties with access to your server. You should also implement robust cache eviction policies to ensure that your MCP server is not re-using expired or otherwise invalid tokens.</p></details><ul><li>生产中执行HTTPS。 开发期间除了 <code>localhost</code> 之外，不要接受符号或将回调重定向于普通HTTP上。</li></ul><details class="mcp-en"><summary>英文对照</summary><p>- Enforce HTTPS in production. Do not accept tokens or redirect callbacks over plain HTTP except for `localhost` during development.</p></details><ul><li>最小的镜片。 别用所有瞄准镜 在可能情况下将每个工具或能力分成一个接入，并验证资源服务器上每个路由/工具所需的范围。</li></ul><details class="mcp-en"><summary>英文对照</summary><p>- Least-privilege scopes. Don&#39;t use catch‑all scopes. Split access per tool or capability where possible and verify required scopes per route/tool on the resource server.</p></details><p>-别查证 永远不要日志 <code>Authorization</code> 请求头，信使，代码，或秘密。 刷新查询字符串和请求头。 结构化日志中重排敏感字段。</p><details class="mcp-en"><summary>英文对照</summary><p>- Don&#39;t log credentials. Never log `Authorization` headers, tokens, codes, or secrets. Scrub query strings and headers. Redact sensitive fields in structured logs.</p></details><ul><li>单独的应用软件对资源服务器证书。 切勿重复您的 MCP 服务器的客户端机密，用于终端用户流。 把所有的秘密都藏在适当的秘密管理者，而不是源头控制。</li></ul><details class="mcp-en"><summary>英文对照</summary><p>- Separate app vs. resource server credentials. Don&#39;t reuse your MCP server&#39;s client secret for end‑user flows. Store all secrets in a proper secret manager, not in source control.</p></details><ul><li>返回适当的挑战。 401年，包括 <code>WWW-Authenticate</code> 与 <code>Bearer</code> , <code>realm</code> ，以及 <code>resource_metadata</code> ，这样客户端就可以发现如何认证。</li></ul><details class="mcp-en"><summary>英文对照</summary><p>- Return proper challenges. On 401, include `WWW-Authenticate` with `Bearer`, `realm`, and `resource_metadata` so clients can discover how to authenticate.</p></details><ul><li>DCR(动态客户注册)控制。 如果启用，请了解贵组织特有的制约因素，例如信任的东道主，需要进行审核和审计登记。 未认证的 DCR 意味着任何人都可以在您的授权服务器上注册任何客户端。</li></ul><details class="mcp-en"><summary>英文对照</summary><p>- DCR (Dynamic Client Registration) controls. If enabled, be aware of constraints specific to your organization, such as trusted hosts, required vetting, and audited registrations. Unauthenticated DCR means that anyone can register any client with your authorization server.</p></details><ul><li>多重租户/真人混杂。 仅限发行方/租户，除非明确为多租户。 即使由同一授权服务器签名，也拒绝其它域的令牌。</li></ul><details class="mcp-en"><summary>英文对照</summary><p>- Multi‑tenant/realm mix-ups. Pin to a single issuer/tenant unless explicitly multi‑tenant. Reject tokens from other realms even if signed by the same authorization server.</p></details><ul><li>滥用观众/资源指标。 不要配置或接受通用的受众(如 <code>api</code> )或无关的资源。 需要受众/资源来匹配您配置的服务器。</li></ul><details class="mcp-en"><summary>英文对照</summary><p>- Audience/resource indicator misuse. Don&#39;t configure or accept generic audiences (like `api`) or unrelated resources. Require the audience/resource to match your configured server.</p></details><ul><li>错误的细节泄漏。 将通用消息返回客户端，但登录内部相关ID的详细原因，以协助排除故障而不暴露内部。</li></ul><details class="mcp-en"><summary>英文对照</summary><p>- Error detail leakage. Return generic messages to clients, but log detailed reasons with correlation IDs internally to aid troubleshooting without exposing internals.</p></details><p>-会话标识器加固。 将 <code>Mcp-Session-Id</code> 视为不可信输入;从不将授权与其绑定。 重生于认证更改并验证生命周期服务器% side。</p><details class="mcp-en"><summary>英文对照</summary><p>- Session identifier hardening. Treat `Mcp-Session-Id` as untrusted input; never tie authorization to it. Regenerate on auth changes and validate lifecycle server‑side.</p></details><h2 id="相关标准和文件" tabindex="-1">相关标准和文件 <a class="header-anchor" href="#相关标准和文件" aria-label="Permalink to &quot;相关标准和文件&quot;">​</a></h2><p>MCP 授权基于这些既定标准：</p><details class="mcp-en"><summary>英文对照</summary><p>MCP authorization builds on these well-established standards:</p></details><ul><li>OAuth 2.1 :核心授权框架</li></ul><p><a href="https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-13" target="_blank" rel="noreferrer">OAuth 2.1</a></p><details class="mcp-en"><summary>英文对照</summary><p>- OAuth 2.1: The core authorization framework</p></details><ul><li>RFC 8414 :授权服务器元数据发现</li></ul><p><a href="https://datatracker.ietf.org/doc/html/rfc8414" target="_blank" rel="noreferrer">RFC 8414</a></p><details class="mcp-en"><summary>英文对照</summary><p>- RFC 8414: Authorization Server Metadata discovery</p></details><ul><li>RFC 7591 :动态客户注册</li></ul><p><a href="https://datatracker.ietf.org/doc/html/rfc7591" target="_blank" rel="noreferrer">RFC 7591</a></p><details class="mcp-en"><summary>英文对照</summary><p>- RFC 7591: Dynamic Client Registration</p></details><ul><li>RFC 9728 :保护资源元数据</li></ul><p><a href="https://datatracker.ietf.org/doc/html/rfc9728" target="_blank" rel="noreferrer">RFC 9728</a></p><details class="mcp-en"><summary>英文对照</summary><p>- RFC 9728: Protected Resource Metadata</p></details><ul><li>RFC 8707 :资源指标</li></ul><p><a href="https://datatracker.ietf.org/doc/html/rfc8707" target="_blank" rel="noreferrer">RFC 8707</a></p><details class="mcp-en"><summary>英文对照</summary><p>- RFC 8707: Resource Indicators</p></details><p>详情请见：</p><details class="mcp-en"><summary>英文对照</summary><p>For additional details, refer to:</p></details><ul><li>授权规范</li></ul><p><a href="/LearnAgent/mcp/zh/specification/2025-06-18/basic/authorization.html">授权</a></p><details class="mcp-en"><summary>英文对照</summary><p>- Authorization Specification</p></details><ul><li>安全最佳做法</li></ul><p><a href="/LearnAgent/mcp/zh/docs/2025-06-18/tutorials/security/security_best_practices.html">安全最佳实践</a></p><details class="mcp-en"><summary>英文对照</summary><p>- Security Best Practices</p></details><ul><li>可用 MCP SDKs</li></ul><p><a href="/LearnAgent/mcp/zh/docs/2025-06-18/sdk.html">官方 SDK</a></p><details class="mcp-en"><summary>英文对照</summary><p>- Available MCP SDKs</p></details><p>了解这些标准将有助于正确执行授权，并在出现问题时解决问题。</p><details class="mcp-en"><summary>英文对照</summary><p>Understanding these standards will help you implement authorization correctly and troubleshoot issues when they arise.</p></details><hr><p><a href="/LearnAgent/mcp/official.html">返回官方文档中文译本目录</a> · <a href="/LearnAgent/mcp/intro.html">MCP 专题</a></p></div></div></main><!----><!--[--><!--]--></div></div></div><!--[--><!--]--></div></div><footer class="VPFooter has-sidebar" data-v-5d98c3a5 data-v-e315a0ad><div class="container" data-v-e315a0ad><p class="message" data-v-e315a0ad>LearnAgent · 非官方中文学习手册　<a href="/LearnAgent/orca/sources.html">Orca 许可</a> · <a href="/LearnAgent/mcp/sources.html">MCP 来源</a></p><!----></div></footer><!--[--><!--]--></div></div>
+    <script>window.__VP_HASH_MAP__=JSON.parse("{\"index.md\":\"CvXomqjC\",\"mcp_aws.md\":\"7_1xDhAv\",\"mcp_http.md\":\"DXNhyC2h\",\"mcp_iam.md\":\"BY1YpZvB\",\"mcp_incident.md\":\"nnxWbps-\",\"mcp_interaction.md\":\"DGUBmGSV\",\"mcp_intro.md\":\"DdowvIrG\",\"mcp_migration.md\":\"fAs0MfZY\",\"mcp_official.md\":\"BQFBoXuP\",\"mcp_operations.md\":\"Cp3huoln\",\"mcp_protocol.md\":\"iMQGZCOE\",\"mcp_python.md\":\"BYPo6Z4Z\",\"mcp_sources.md\":\"CZfoJ2Zu\",\"mcp_versions.md\":\"CXDGAONR\",\"mcp_zh_community_ai-policy.md\":\"B6hb-rnZ\",\"mcp_zh_community_antitrust.md\":\"CW082IcJ\",\"mcp_zh_community_charter-template.md\":\"BDnV01cw\",\"mcp_zh_community_communication.md\":\"CFmbG06h\",\"mcp_zh_community_contributing.md\":\"BF6REHB7\",\"mcp_zh_community_contributor-ladder.md\":\"EAVJwE4r\",\"mcp_zh_community_design-principles.md\":\"BqFtFda-\",\"mcp_zh_community_feature-lifecycle.md\":\"C8_VV-r6\",\"mcp_zh_community_governance.md\":\"WZJOOYkJ\",\"mcp_zh_community_interest-groups_agents.md\":\"aeMVFpaN\",\"mcp_zh_community_interest-groups_auth.md\":\"CsVubnRG\",\"mcp_zh_community_interest-groups_enterprise-managed-authorization.md\":\"M9kbaiAL\",\"mcp_zh_community_interest-groups_enterprise.md\":\"DyqatQJr\",\"mcp_zh_community_interest-groups_financial-services.md\":\"CX9IkMsK\",\"mcp_zh_community_interest-groups_scientific-computing.md\":\"CJf-e9WE\",\"mcp_zh_community_interest-groups_security.md\":\"B9Mgewtm\",\"mcp_zh_community_interest-groups_tool-annotations.md\":\"Cq5jtslJ\",\"mcp_zh_community_policies.md\":\"BQWIF5w6\",\"mcp_zh_community_release-cycle.md\":\"CCXAKWhq\",\"mcp_zh_community_sdk-tiers.md\":\"CUvdDSdB\",\"mcp_zh_community_sep-guidelines.md\":\"vamr-Q01\",\"mcp_zh_community_working-groups_apps.md\":\"B-m18BOL\",\"mcp_zh_community_working-groups_core-primitives.md\":\"C5xC6Tnq\",\"mcp_zh_community_working-groups_file-uploads.md\":\"BeK5xJ4k\",\"mcp_zh_community_working-groups_filesystems.md\":\"CGlxnmMc\",\"mcp_zh_community_working-groups_governance.md\":\"BfIJ2s8y\",\"mcp_zh_community_working-groups_infrastructure.md\":\"CM1I4jrJ\",\"mcp_zh_community_working-groups_inspector-v2.md\":\"CDxxOaQR\",\"mcp_zh_community_working-groups_interceptors.md\":\"BZOhjcLb\",\"mcp_zh_community_working-groups_overview.md\":\"ZKzLpo2u\",\"mcp_zh_community_working-groups_progressive-disclosure.md\":\"8jSIJezn\",\"mcp_zh_community_working-groups_registry.md\":\"BuaxTblG\",\"mcp_zh_community_working-groups_sdk.md\":\"H-_1ZtpP\",\"mcp_zh_community_working-groups_server-card.md\":\"CYcaXpC-\",\"mcp_zh_community_working-groups_skills-over-mcp.md\":\"nPYTysR3\",\"mcp_zh_community_working-groups_tasks-events.md\":\"BWV1gT1l\",\"mcp_zh_community_working-groups_transports.md\":\"CJri2PyR\",\"mcp_zh_community_working-interest-groups.md\":\"CF1bVO_O\",\"mcp_zh_development_roadmap.md\":\"C23TX5jV\",\"mcp_zh_docs_2024-11-05_develop_build-client.md\":\"D2nlzQ71\",\"mcp_zh_docs_2024-11-05_develop_build-server.md\":\"Dl-27usr\",\"mcp_zh_docs_2024-11-05_develop_build-with-agent-skills.md\":\"BsFzrYWw\",\"mcp_zh_docs_2024-11-05_develop_clients_client-best-practices.md\":\"BOIwWooW\",\"mcp_zh_docs_2024-11-05_develop_connect-local-servers.md\":\"B9kxHZGF\",\"mcp_zh_docs_2024-11-05_develop_connect-remote-servers.md\":\"1ZJz9aDY\",\"mcp_zh_docs_2024-11-05_getting-started_intro.md\":\"CkttpLwN\",\"mcp_zh_docs_2024-11-05_learn_architecture.md\":\"7chzK5m0\",\"mcp_zh_docs_2024-11-05_learn_client-concepts.md\":\"CecCGz9-\",\"mcp_zh_docs_2024-11-05_learn_server-concepts.md\":\"DPvX7V8d\",\"mcp_zh_docs_2024-11-05_learn_versioning.md\":\"Dxuc0jMy\",\"mcp_zh_docs_2024-11-05_sdk.md\":\"qE9s4fLc\",\"mcp_zh_docs_2024-11-05_tools_debugging.md\":\"BfmKKkm_\",\"mcp_zh_docs_2024-11-05_tools_inspector.md\":\"MmdPej-6\",\"mcp_zh_docs_2024-11-05_tutorials_security_authorization.md\":\"D5LdR-2i\",\"mcp_zh_docs_2024-11-05_tutorials_security_security_best_practices.md\":\"DIK1htV6\",\"mcp_zh_docs_2025-03-26_develop_build-client.md\":\"CRQuhc7W\",\"mcp_zh_docs_2025-03-26_develop_build-server.md\":\"DdQHxMIO\",\"mcp_zh_docs_2025-03-26_develop_build-with-agent-skills.md\":\"DCxdWS7A\",\"mcp_zh_docs_2025-03-26_develop_clients_client-best-practices.md\":\"D2nUtIcG\",\"mcp_zh_docs_2025-03-26_develop_connect-local-servers.md\":\"oJhinLzS\",\"mcp_zh_docs_2025-03-26_develop_connect-remote-servers.md\":\"CTQAQC1y\",\"mcp_zh_docs_2025-03-26_getting-started_intro.md\":\"Bm1qR9qg\",\"mcp_zh_docs_2025-03-26_learn_architecture.md\":\"VAWL0xEU\",\"mcp_zh_docs_2025-03-26_learn_client-concepts.md\":\"C-oIHqNx\",\"mcp_zh_docs_2025-03-26_learn_server-concepts.md\":\"CoqfVdyU\",\"mcp_zh_docs_2025-03-26_learn_versioning.md\":\"DoYW1B3o\",\"mcp_zh_docs_2025-03-26_sdk.md\":\"CDCbDm9f\",\"mcp_zh_docs_2025-03-26_tools_debugging.md\":\"D6VU_ACU\",\"mcp_zh_docs_2025-03-26_tools_inspector.md\":\"BLM7TkLW\",\"mcp_zh_docs_2025-03-26_tutorials_security_authorization.md\":\"Ds0jX1qv\",\"mcp_zh_docs_2025-03-26_tutorials_security_security_best_practices.md\":\"gkZJMmDL\",\"mcp_zh_docs_2025-06-18_develop_build-client.md\":\"ky0jV6fn\",\"mcp_zh_docs_2025-06-18_develop_build-server.md\":\"ClqFiib7\",\"mcp_zh_docs_2025-06-18_develop_build-with-agent-skills.md\":\"C3qSJx7G\",\"mcp_zh_docs_2025-06-18_develop_clients_client-best-practices.md\":\"1wkxlQEk\",\"mcp_zh_docs_2025-06-18_develop_connect-local-servers.md\":\"Ben1rSat\",\"mcp_zh_docs_2025-06-18_develop_connect-remote-servers.md\":\"-czl9Atu\",\"mcp_zh_docs_2025-06-18_getting-started_intro.md\":\"DtFIRtDx\",\"mcp_zh_docs_2025-06-18_learn_architecture.md\":\"CwzCBfSF\",\"mcp_zh_docs_2025-06-18_learn_client-concepts.md\":\"8jwJTI1j\",\"mcp_zh_docs_2025-06-18_learn_server-concepts.md\":\"CVG6VUMH\",\"mcp_zh_docs_2025-06-18_learn_versioning.md\":\"B52gY2r2\",\"mcp_zh_docs_2025-06-18_sdk.md\":\"CVaTFt9z\",\"mcp_zh_docs_2025-06-18_tools_debugging.md\":\"DdiXQaLv\",\"mcp_zh_docs_2025-06-18_tools_inspector.md\":\"CfL0jxBZ\",\"mcp_zh_docs_2025-06-18_tutorials_security_authorization.md\":\"DoBLqniq\",\"mcp_zh_docs_2025-06-18_tutorials_security_security_best_practices.md\":\"CuHfE2Aw\",\"mcp_zh_docs_2025-11-25_develop_build-client.md\":\"C5TUxRGh\",\"mcp_zh_docs_2025-11-25_develop_build-server.md\":\"lUMalqUM\",\"mcp_zh_docs_2025-11-25_develop_build-with-agent-skills.md\":\"DvT95DrL\",\"mcp_zh_docs_2025-11-25_develop_clients_client-best-practices.md\":\"BCPp-s9A\",\"mcp_zh_docs_2025-11-25_develop_connect-local-servers.md\":\"DKDgmAUr\",\"mcp_zh_docs_2025-11-25_develop_connect-remote-servers.md\":\"CGX7yQWZ\",\"mcp_zh_docs_2025-11-25_getting-started_intro.md\":\"FStjeWd7\",\"mcp_zh_docs_2025-11-25_learn_architecture.md\":\"BOwCxXFy\",\"mcp_zh_docs_2025-11-25_learn_client-concepts.md\":\"DkZj2qKO\",\"mcp_zh_docs_2025-11-25_learn_server-concepts.md\":\"Be1w06hk\",\"mcp_zh_docs_2025-11-25_learn_versioning.md\":\"CRCIU3ap\",\"mcp_zh_docs_2025-11-25_sdk.md\":\"sRLpSIka\",\"mcp_zh_docs_2025-11-25_tools_debugging.md\":\"OPMXDL0Z\",\"mcp_zh_docs_2025-11-25_tools_inspector.md\":\"BSsXTPQQ\",\"mcp_zh_docs_2025-11-25_tutorials_security_authorization.md\":\"CAeSKDga\",\"mcp_zh_docs_2025-11-25_tutorials_security_security_best_practices.md\":\"C20_3Xuk\",\"mcp_zh_docs_2026-07-28_develop_build-client.md\":\"C1XgKH8F\",\"mcp_zh_docs_2026-07-28_develop_build-server.md\":\"D7ixPBvH\",\"mcp_zh_docs_2026-07-28_develop_build-with-agent-skills.md\":\"BTqTHHOP\",\"mcp_zh_docs_2026-07-28_develop_clients_client-best-practices.md\":\"Dq4LLuBP\",\"mcp_zh_docs_2026-07-28_develop_connect-local-servers.md\":\"B5bMMd5B\",\"mcp_zh_docs_2026-07-28_develop_connect-remote-servers.md\":\"BYByBOWP\",\"mcp_zh_docs_2026-07-28_getting-started_intro.md\":\"aWWujWqQ\",\"mcp_zh_docs_2026-07-28_learn_architecture.md\":\"DnzmqSJU\",\"mcp_zh_docs_2026-07-28_learn_client-concepts.md\":\"Dsu2DUzI\",\"mcp_zh_docs_2026-07-28_learn_server-concepts.md\":\"JwAPl95p\",\"mcp_zh_docs_2026-07-28_learn_versioning.md\":\"BPrC7cYs\",\"mcp_zh_docs_2026-07-28_sdk.md\":\"CP4IzX_f\",\"mcp_zh_docs_2026-07-28_tools_debugging.md\":\"ONjEu5Yz\",\"mcp_zh_docs_2026-07-28_tools_inspector.md\":\"BuAjCsTk\",\"mcp_zh_docs_2026-07-28_tools_inspector_authorization.md\":\"BU2EHhAb\",\"mcp_zh_docs_2026-07-28_tools_inspector_cli.md\":\"nke77szg\",\"mcp_zh_docs_2026-07-28_tools_inspector_configuration.md\":\"DEKDMVK-\",\"mcp_zh_docs_2026-07-28_tools_inspector_load-testing.md\":\"BmlgkK3P\",\"mcp_zh_docs_2026-07-28_tools_inspector_mcpdo.md\":\"D0aP9Dai\",\"mcp_zh_docs_2026-07-28_tools_inspector_protocol-eras.md\":\"CKj56ihP\",\"mcp_zh_docs_2026-07-28_tools_inspector_recipes.md\":\"DKqk6Cod\",\"mcp_zh_docs_2026-07-28_tools_inspector_security.md\":\"C71Udb2l\",\"mcp_zh_docs_2026-07-28_tools_inspector_tui.md\":\"B-zEiZF_\",\"mcp_zh_docs_2026-07-28_tools_inspector_web.md\":\"DjwBBsCz\",\"mcp_zh_docs_2026-07-28_tutorials_security_authorization.md\":\"DXJJhaiN\",\"mcp_zh_docs_2026-07-28_tutorials_security_local-server-security.md\":\"Bp4mQ2I0\",\"mcp_zh_docs_2026-07-28_tutorials_security_security_best_practices.md\":\"CeqJHZS_\",\"mcp_zh_docs_draft_develop_build-client.md\":\"DbnuRgNH\",\"mcp_zh_docs_draft_develop_build-server.md\":\"CWdBYG9E\",\"mcp_zh_docs_draft_develop_build-with-agent-skills.md\":\"R1oVhQw7\",\"mcp_zh_docs_draft_develop_clients_client-best-practices.md\":\"Bx5Tiakn\",\"mcp_zh_docs_draft_develop_connect-local-servers.md\":\"_MxLFvVn\",\"mcp_zh_docs_draft_develop_connect-remote-servers.md\":\"DLdOhSmd\",\"mcp_zh_docs_draft_getting-started_intro.md\":\"BvAmhFEF\",\"mcp_zh_docs_draft_learn_architecture.md\":\"jYGXwr-d\",\"mcp_zh_docs_draft_learn_client-concepts.md\":\"bqEIk9x3\",\"mcp_zh_docs_draft_learn_server-concepts.md\":\"Bj4gLgkS\",\"mcp_zh_docs_draft_learn_versioning.md\":\"DXeadI2y\",\"mcp_zh_docs_draft_sdk.md\":\"xzzkVMod\",\"mcp_zh_docs_draft_tools_debugging.md\":\"DmTgDWwA\",\"mcp_zh_docs_draft_tools_inspector.md\":\"Bsqvd9ZR\",\"mcp_zh_docs_draft_tools_inspector_authorization.md\":\"B-VqhbA5\",\"mcp_zh_docs_draft_tools_inspector_cli.md\":\"qqnTRhSn\",\"mcp_zh_docs_draft_tools_inspector_configuration.md\":\"Bf6IF8zm\",\"mcp_zh_docs_draft_tools_inspector_load-testing.md\":\"BmYNHCG2\",\"mcp_zh_docs_draft_tools_inspector_mcpdo.md\":\"DErVjezU\",\"mcp_zh_docs_draft_tools_inspector_protocol-eras.md\":\"BF2nanOW\",\"mcp_zh_docs_draft_tools_inspector_recipes.md\":\"CdvXH6ip\",\"mcp_zh_docs_draft_tools_inspector_security.md\":\"Wg2k27JV\",\"mcp_zh_docs_draft_tools_inspector_tui.md\":\"BfVoJSb-\",\"mcp_zh_docs_draft_tools_inspector_web.md\":\"B8pXhIvi\",\"mcp_zh_docs_draft_tutorials_security_authorization.md\":\"CPpqRejQ\",\"mcp_zh_docs_draft_tutorials_security_local-server-security.md\":\"RZEsQS0P\",\"mcp_zh_docs_draft_tutorials_security_security_best_practices.md\":\"Dr_SyTFW\",\"mcp_zh_examples.md\":\"CV9oCsyP\",\"mcp_zh_extensions_apps_build.md\":\"DGA_uNZ9\",\"mcp_zh_extensions_apps_overview.md\":\"C9waeTFs\",\"mcp_zh_extensions_auth_enterprise-managed-authorization.md\":\"2IH08Jac\",\"mcp_zh_extensions_auth_oauth-client-credentials.md\":\"DgtHhXpt\",\"mcp_zh_extensions_auth_overview.md\":\"D63qRlx3\",\"mcp_zh_extensions_client-matrix.md\":\"DPKKCgux\",\"mcp_zh_extensions_events_overview.md\":\"xEAup5pk\",\"mcp_zh_extensions_overview.md\":\"BBUoE0hb\",\"mcp_zh_extensions_skills_overview.md\":\"CRl3BNuY\",\"mcp_zh_extensions_tasks_overview.md\":\"hhKyYsl5\",\"mcp_zh_registry_about.md\":\"oRBpnxuV\",\"mcp_zh_registry_authentication.md\":\"MZPwO0e5\",\"mcp_zh_registry_faq.md\":\"DmpbCQs7\",\"mcp_zh_registry_github-actions.md\":\"DiliLp3B\",\"mcp_zh_registry_moderation-policy.md\":\"tB4Eeu1M\",\"mcp_zh_registry_package-types.md\":\"CWQMvcqH\",\"mcp_zh_registry_quickstart.md\":\"D6MGGwVz\",\"mcp_zh_registry_registry-aggregators.md\":\"B9l5SOkf\",\"mcp_zh_registry_remote-servers.md\":\"CXhv4x0T\",\"mcp_zh_registry_terms-of-service.md\":\"BywaU8FI\",\"mcp_zh_registry_versioning.md\":\"B5pms_Zh\",\"mcp_zh_sep-1024.md\":\"BN89WzMo\",\"mcp_zh_sep-1034.md\":\"DB3hSqak\",\"mcp_zh_sep-1036.md\":\"XmmaCGgT\",\"mcp_zh_sep-1046.md\":\"u7GKJvP9\",\"mcp_zh_sep-1302.md\":\"i3V-f3uP\",\"mcp_zh_sep-1303.md\":\"flI3h34a\",\"mcp_zh_sep-1319.md\":\"BzwSUBVg\",\"mcp_zh_sep-1330.md\":\"DBA5ffei\",\"mcp_zh_sep-1577.md\":\"DBCJX1kN\",\"mcp_zh_sep-1613.md\":\"B_aYFJAQ\",\"mcp_zh_sep-1686.md\":\"DN4gOoYW\",\"mcp_zh_sep-1699.md\":\"NlOF3SEi\",\"mcp_zh_sep-1730.md\":\"B4WUimCq\",\"mcp_zh_sep-1850.md\":\"tddsl0oZ\",\"mcp_zh_sep-1865.md\":\"D1mXyo8M\",\"mcp_zh_sep-2085.md\":\"CyTVwbfO\",\"mcp_zh_sep-2106.md\":\"CLuv55dR\",\"mcp_zh_sep-2127.md\":\"Cg4RqarZ\",\"mcp_zh_sep-2133.md\":\"BpNISBj5\",\"mcp_zh_sep-2148.md\":\"BIX11Il5\",\"mcp_zh_sep-2149.md\":\"DBNinMNm\",\"mcp_zh_sep-2164.md\":\"DXDConB1\",\"mcp_zh_sep-2207.md\":\"BCmQiQBO\",\"mcp_zh_sep-2243.md\":\"DvugXfOi\",\"mcp_zh_sep-2260.md\":\"i8fLpel8\",\"mcp_zh_sep-2322.md\":\"CSWrr19A\",\"mcp_zh_sep-2468.md\":\"t8lCtxRc\",\"mcp_zh_sep-2484.md\":\"gaQtIGMv\",\"mcp_zh_sep-2549.md\":\"BRfzqAXa\",\"mcp_zh_sep-2567.md\":\"Bq7AK1pE\",\"mcp_zh_sep-2575.md\":\"BSe7hO2P\",\"mcp_zh_sep-2577.md\":\"Utry5OnN\",\"mcp_zh_sep-2596.md\":\"ClOego9z\",\"mcp_zh_sep-2640.md\":\"CBlUnqbx\",\"mcp_zh_sep-2663.md\":\"DVACKn7s\",\"mcp_zh_sep-3392.md\":\"BFSWe50F\",\"mcp_zh_sep-3398.md\":\"-QLwNUh-\",\"mcp_zh_sep-3415.md\":\"DEzSp5V4\",\"mcp_zh_sep-414.md\":\"CBOKNsiT\",\"mcp_zh_sep-932.md\":\"Yb-Q-y60\",\"mcp_zh_sep-973.md\":\"ExBlcj3o\",\"mcp_zh_sep-985.md\":\"Cfmn1i5j\",\"mcp_zh_sep-986.md\":\"BRlwthiF\",\"mcp_zh_sep-990.md\":\"Cth2nDRq\",\"mcp_zh_sep-991.md\":\"fdn0zuV0\",\"mcp_zh_sep-994.md\":\"Ds6IIlAX\",\"mcp_zh_sep-index.md\":\"Cqe_CoGG\",\"mcp_zh_specification_2024-11-05_architecture_overview.md\":\"CUOu9yFt\",\"mcp_zh_specification_2024-11-05_basic_lifecycle.md\":\"BVFX8bdn\",\"mcp_zh_specification_2024-11-05_basic_messages.md\":\"yLhWrma1\",\"mcp_zh_specification_2024-11-05_basic_overview.md\":\"U20PTVD3\",\"mcp_zh_specification_2024-11-05_basic_transports.md\":\"BVuEfY2O\",\"mcp_zh_specification_2024-11-05_basic_utilities_cancellation.md\":\"njIrEHJu\",\"mcp_zh_specification_2024-11-05_basic_utilities_ping.md\":\"DG5nifnP\",\"mcp_zh_specification_2024-11-05_basic_utilities_progress.md\":\"DvH0H3wU\",\"mcp_zh_specification_2024-11-05_client_roots.md\":\"DSGo7rI3\",\"mcp_zh_specification_2024-11-05_client_sampling.md\":\"BTlOOwMt\",\"mcp_zh_specification_2024-11-05_overview.md\":\"CN6gV2Kn\",\"mcp_zh_specification_2024-11-05_server_overview.md\":\"B8ktr9oe\",\"mcp_zh_specification_2024-11-05_server_prompts.md\":\"BibGPC2D\",\"mcp_zh_specification_2024-11-05_server_resources.md\":\"BuIRs5Nz\",\"mcp_zh_specification_2024-11-05_server_tools.md\":\"C9IXjEkX\",\"mcp_zh_specification_2024-11-05_server_utilities_completion.md\":\"C6T6CqW4\",\"mcp_zh_specification_2024-11-05_server_utilities_logging.md\":\"D6IoJkPq\",\"mcp_zh_specification_2024-11-05_server_utilities_pagination.md\":\"BdcPOHbl\",\"mcp_zh_specification_2025-03-26_architecture_overview.md\":\"BCgcqCHX\",\"mcp_zh_specification_2025-03-26_basic_authorization.md\":\"CP8D5_I1\",\"mcp_zh_specification_2025-03-26_basic_lifecycle.md\":\"CcnuGOEG\",\"mcp_zh_specification_2025-03-26_basic_overview.md\":\"TztjWfZC\",\"mcp_zh_specification_2025-03-26_basic_transports.md\":\"CkHpJB20\",\"mcp_zh_specification_2025-03-26_basic_utilities_cancellation.md\":\"Dvx0mf7c\",\"mcp_zh_specification_2025-03-26_basic_utilities_ping.md\":\"BlBOsA4E\",\"mcp_zh_specification_2025-03-26_basic_utilities_progress.md\":\"CZjWc1LO\",\"mcp_zh_specification_2025-03-26_changelog.md\":\"D2NkRRQk\",\"mcp_zh_specification_2025-03-26_client_roots.md\":\"DBp0Twx1\",\"mcp_zh_specification_2025-03-26_client_sampling.md\":\"BpipLzeO\",\"mcp_zh_specification_2025-03-26_overview.md\":\"Corca5e7\",\"mcp_zh_specification_2025-03-26_server_overview.md\":\"BCpRgFvU\",\"mcp_zh_specification_2025-03-26_server_prompts.md\":\"15VJNQsC\",\"mcp_zh_specification_2025-03-26_server_resources.md\":\"CHEU-FsR\",\"mcp_zh_specification_2025-03-26_server_tools.md\":\"B6iT7RlR\",\"mcp_zh_specification_2025-03-26_server_utilities_completion.md\":\"CmRoiNRW\",\"mcp_zh_specification_2025-03-26_server_utilities_logging.md\":\"BsfinVAy\",\"mcp_zh_specification_2025-03-26_server_utilities_pagination.md\":\"ssI8QLEO\",\"mcp_zh_specification_2025-06-18_architecture_overview.md\":\"DG-Gz4N1\",\"mcp_zh_specification_2025-06-18_basic_authorization.md\":\"BXN4FzWp\",\"mcp_zh_specification_2025-06-18_basic_lifecycle.md\":\"2XH8f7yZ\",\"mcp_zh_specification_2025-06-18_basic_overview.md\":\"BPE9bNT4\",\"mcp_zh_specification_2025-06-18_basic_transports.md\":\"DtljvWDz\",\"mcp_zh_specification_2025-06-18_basic_utilities_cancellation.md\":\"5KgpZE22\",\"mcp_zh_specification_2025-06-18_basic_utilities_ping.md\":\"BzHbMK17\",\"mcp_zh_specification_2025-06-18_basic_utilities_progress.md\":\"ac6Zw6AH\",\"mcp_zh_specification_2025-06-18_changelog.md\":\"CjuBAD53\",\"mcp_zh_specification_2025-06-18_client_elicitation.md\":\"D4mY-bdF\",\"mcp_zh_specification_2025-06-18_client_roots.md\":\"t5nGK0Yc\",\"mcp_zh_specification_2025-06-18_client_sampling.md\":\"Bg_j2880\",\"mcp_zh_specification_2025-06-18_overview.md\":\"D6yT5X8F\",\"mcp_zh_specification_2025-06-18_schema.md\":\"CszCFscX\",\"mcp_zh_specification_2025-06-18_server_overview.md\":\"-0sVslpI\",\"mcp_zh_specification_2025-06-18_server_prompts.md\":\"CexBMSUM\",\"mcp_zh_specification_2025-06-18_server_resources.md\":\"JUDG7pft\",\"mcp_zh_specification_2025-06-18_server_tools.md\":\"CJ-JeNLa\",\"mcp_zh_specification_2025-06-18_server_utilities_completion.md\":\"CpcrTig8\",\"mcp_zh_specification_2025-06-18_server_utilities_logging.md\":\"BGRmICAw\",\"mcp_zh_specification_2025-06-18_server_utilities_pagination.md\":\"BJmgCVEP\",\"mcp_zh_specification_2025-11-25_architecture_overview.md\":\"F8SO08cT\",\"mcp_zh_specification_2025-11-25_basic_authorization.md\":\"BqhHelWr\",\"mcp_zh_specification_2025-11-25_basic_lifecycle.md\":\"Cc336cB5\",\"mcp_zh_specification_2025-11-25_basic_overview.md\":\"-nPUsbvi\",\"mcp_zh_specification_2025-11-25_basic_transports.md\":\"eZy41lgT\",\"mcp_zh_specification_2025-11-25_basic_utilities_cancellation.md\":\"CqFweQLE\",\"mcp_zh_specification_2025-11-25_basic_utilities_ping.md\":\"1Xd1v-ja\",\"mcp_zh_specification_2025-11-25_basic_utilities_progress.md\":\"C9VFe7hL\",\"mcp_zh_specification_2025-11-25_basic_utilities_tasks.md\":\"2E4NcLmq\",\"mcp_zh_specification_2025-11-25_changelog.md\":\"O5LvhiLU\",\"mcp_zh_specification_2025-11-25_client_elicitation.md\":\"DqPMNqmC\",\"mcp_zh_specification_2025-11-25_client_roots.md\":\"BdqGIfBR\",\"mcp_zh_specification_2025-11-25_client_sampling.md\":\"DL0c3Igo\",\"mcp_zh_specification_2025-11-25_overview.md\":\"BHYtA3By\",\"mcp_zh_specification_2025-11-25_schema.md\":\"fuJ4cXQM\",\"mcp_zh_specification_2025-11-25_server_overview.md\":\"DC4LEtkO\",\"mcp_zh_specification_2025-11-25_server_prompts.md\":\"CTfGn_U5\",\"mcp_zh_specification_2025-11-25_server_resources.md\":\"Bo3Lm30f\",\"mcp_zh_specification_2025-11-25_server_tools.md\":\"DpSDm5EW\",\"mcp_zh_specification_2025-11-25_server_utilities_completion.md\":\"C0glxqk9\",\"mcp_zh_specification_2025-11-25_server_utilities_logging.md\":\"C-twNNez\",\"mcp_zh_specification_2025-11-25_server_utilities_pagination.md\":\"Dms4IAuz\",\"mcp_zh_specification_2026-07-28_architecture_overview.md\":\"BVTQIrgM\",\"mcp_zh_specification_2026-07-28_basic_authorization_authorization-server-discovery.md\":\"EjL39F5P\",\"mcp_zh_specification_2026-07-28_basic_authorization_client-registration.md\":\"DXd18voF\",\"mcp_zh_specification_2026-07-28_basic_authorization_overview.md\":\"DG0lgAeC\",\"mcp_zh_specification_2026-07-28_basic_authorization_security-considerations.md\":\"BCBOjJ59\",\"mcp_zh_specification_2026-07-28_basic_overview.md\":\"Bsfr7D2i\",\"mcp_zh_specification_2026-07-28_basic_patterns_cancellation.md\":\"YuaLXW9b\",\"mcp_zh_specification_2026-07-28_basic_patterns_mrtr.md\":\"CncavqkQ\",\"mcp_zh_specification_2026-07-28_basic_patterns_overview.md\":\"DY-f4rZN\",\"mcp_zh_specification_2026-07-28_basic_patterns_progress.md\":\"CZt9lvP6\",\"mcp_zh_specification_2026-07-28_basic_patterns_subscriptions.md\":\"BZ7gN7S2\",\"mcp_zh_specification_2026-07-28_basic_transports_overview.md\":\"CYMjsl_j\",\"mcp_zh_specification_2026-07-28_basic_transports_stdio.md\":\"CmoL9Cw-\",\"mcp_zh_specification_2026-07-28_basic_transports_streamable-http.md\":\"CllsnXDT\",\"mcp_zh_specification_2026-07-28_basic_versioning.md\":\"B4Ay8kRB\",\"mcp_zh_specification_2026-07-28_changelog.md\":\"CA9tAZ5i\",\"mcp_zh_specification_2026-07-28_client_elicitation.md\":\"vWy-yPH-\",\"mcp_zh_specification_2026-07-28_client_roots.md\":\"oKHRlWx8\",\"mcp_zh_specification_2026-07-28_client_sampling.md\":\"DO15z3TB\",\"mcp_zh_specification_2026-07-28_deprecated.md\":\"BdwBI-F2\",\"mcp_zh_specification_2026-07-28_overview.md\":\"BoV1FWu_\",\"mcp_zh_specification_2026-07-28_schema.md\":\"y7vuKWpZ\",\"mcp_zh_specification_2026-07-28_server_discover.md\":\"CInJDJWM\",\"mcp_zh_specification_2026-07-28_server_overview.md\":\"CccPqCh5\",\"mcp_zh_specification_2026-07-28_server_prompts.md\":\"BuZKtknN\",\"mcp_zh_specification_2026-07-28_server_resources.md\":\"C5d1DN5A\",\"mcp_zh_specification_2026-07-28_server_tools.md\":\"BhLbgn_z\",\"mcp_zh_specification_2026-07-28_server_utilities_caching.md\":\"Be6YGPFX\",\"mcp_zh_specification_2026-07-28_server_utilities_completion.md\":\"CgpOTtVD\",\"mcp_zh_specification_2026-07-28_server_utilities_logging.md\":\"B3Cr53GN\",\"mcp_zh_specification_2026-07-28_server_utilities_pagination.md\":\"BgY-oNhA\",\"mcp_zh_specification_draft_architecture_overview.md\":\"bw0_xsrN\",\"mcp_zh_specification_draft_basic_authorization_authorization-server-discovery.md\":\"Vz2jborY\",\"mcp_zh_specification_draft_basic_authorization_client-registration.md\":\"C9hcVDhx\",\"mcp_zh_specification_draft_basic_authorization_overview.md\":\"Vamqm2tO\",\"mcp_zh_specification_draft_basic_authorization_security-considerations.md\":\"BmHGWdxa\",\"mcp_zh_specification_draft_basic_overview.md\":\"C0xlIBYD\",\"mcp_zh_specification_draft_basic_patterns_cancellation.md\":\"D2gb8UNp\",\"mcp_zh_specification_draft_basic_patterns_mrtr.md\":\"B3nXJ78m\",\"mcp_zh_specification_draft_basic_patterns_overview.md\":\"DvlTIQWs\",\"mcp_zh_specification_draft_basic_patterns_progress.md\":\"BYmTGH4f\",\"mcp_zh_specification_draft_basic_patterns_subscriptions.md\":\"TS06duTw\",\"mcp_zh_specification_draft_basic_transports_overview.md\":\"D76g3vdv\",\"mcp_zh_specification_draft_basic_transports_stdio.md\":\"Dl6JOqBx\",\"mcp_zh_specification_draft_basic_transports_streamable-http.md\":\"DnugF9Ok\",\"mcp_zh_specification_draft_basic_versioning.md\":\"D-TkPNSx\",\"mcp_zh_specification_draft_changelog.md\":\"DIVkmhMY\",\"mcp_zh_specification_draft_client_elicitation.md\":\"BXy3eXic\",\"mcp_zh_specification_draft_client_roots.md\":\"OmcKRZQv\",\"mcp_zh_specification_draft_client_sampling.md\":\"Btgf3c15\",\"mcp_zh_specification_draft_deprecated.md\":\"CGLAgagY\",\"mcp_zh_specification_draft_overview.md\":\"tBrExnsC\",\"mcp_zh_specification_draft_schema.md\":\"DzpS_5Dj\",\"mcp_zh_specification_draft_server_discover.md\":\"C9SdV68t\",\"mcp_zh_specification_draft_server_overview.md\":\"1bCm3PQQ\",\"mcp_zh_specification_draft_server_prompts.md\":\"CB4aMlGa\",\"mcp_zh_specification_draft_server_resources.md\":\"DAApDHTA\",\"mcp_zh_specification_draft_server_tools.md\":\"BIRYhzXh\",\"mcp_zh_specification_draft_server_utilities_caching.md\":\"7CKbPEyZ\",\"mcp_zh_specification_draft_server_utilities_completion.md\":\"DkuH4JU8\",\"mcp_zh_specification_draft_server_utilities_logging.md\":\"F1DO10iA\",\"mcp_zh_specification_draft_server_utilities_pagination.md\":\"DW63cUmM\",\"orca_agents.md\":\"ruOCOLR_\",\"orca_automation.md\":\"DuQpcW5o\",\"orca_bots.md\":\"CEOzd4Ou\",\"orca_ci.md\":\"B1Fu0CCN\",\"orca_cli.md\":\"DUiZD96W\",\"orca_config.md\":\"C86BVgwU\",\"orca_editor.md\":\"BZWWrPjB\",\"orca_first.md\":\"p-FGlT41\",\"orca_governance.md\":\"DL8YbkI7\",\"orca_install.md\":\"Cz-Uayln\",\"orca_intro.md\":\"zHy-Gz_2\",\"orca_lab.md\":\"DRW4XTlD\",\"orca_mobile.md\":\"DCza9Kft\",\"orca_recipes.md\":\"BTS8kQt4\",\"orca_remote.md\":\"DpvVXQgQ\",\"orca_review.md\":\"D9_M5OVk\",\"orca_secrets.md\":\"DcoM7c2G\",\"orca_sessions.md\":\"B5TUOrbI\",\"orca_sources.md\":\"BMW3QVZY\",\"orca_trouble.md\":\"Bp5sqgBV\",\"orca_workspace.md\":\"Ki3X0V73\"}");function deserializeFunctions(r){return Array.isArray(r)?r.map(deserializeFunctions):typeof r=="object"&&r!==null?Object.keys(r).reduce((t,n)=>(t[n]=deserializeFunctions(r[n]),t),{}):typeof r=="string"&&r.startsWith("_vp-fn_")?new Function(`return ${r.slice(7)}`)():r};window.__VP_SITE_DATA__=deserializeFunctions(JSON.parse("{\"lang\":\"zh-CN\",\"dir\":\"ltr\",\"title\":\"LearnAgent\",\"description\":\"DevOps 工程师的 Agent 学习手册，含 Orca、MCP 五版对照、Python 与 AWS 实验。\",\"base\":\"/LearnAgent/\",\"head\":[],\"router\":{\"prefetchLinks\":true},\"appearance\":true,\"themeConfig\":{\"logo\":\"/mark.svg\",\"nav\":[{\"text\":\"Orca 手册\",\"link\":\"/orca/intro\",\"activeMatch\":\"^/orca/\"},{\"text\":\"MCP 手册\",\"link\":\"/mcp/intro\",\"activeMatch\":\"^/mcp/\"},{\"text\":\"动手实验\",\"items\":[{\"text\":\"Orca · 健康检查\",\"link\":\"/orca/lab\"},{\"text\":\"MCP · 五版对照\",\"link\":\"/mcp/versions\"},{\"text\":\"Python · 告警服务\",\"link\":\"/mcp/python\"},{\"text\":\"AWS · 5xx 排障\",\"link\":\"/mcp/incident\"}]},{\"text\":\"GitHub\",\"link\":\"https://github.com/mapsic2025/LearnAgent\"}],\"sidebar\":{\"/orca/\":[{\"text\":\"01 入门指南\",\"items\":[{\"text\":\"认识 Orca\",\"link\":\"/orca/intro\"},{\"text\":\"安装与升级\",\"link\":\"/orca/install\"},{\"text\":\"第一次并行运行三个 Agent\",\"link\":\"/orca/first\"}],\"collapsed\":false},{\"text\":\"02 DevOps 实验室\",\"items\":[{\"text\":\"实验一 · 修复健康检查\",\"link\":\"/orca/lab\"},{\"text\":\"实验二 · 定时巡检\",\"link\":\"/orca/automation\"},{\"text\":\"从 Orca 自身的 CI 学发布\",\"link\":\"/orca/ci\"}],\"collapsed\":false},{\"text\":\"03 工作区与配置\",\"items\":[{\"text\":\"工作树、项目与会话\",\"link\":\"/orca/workspace\"},{\"text\":\"orca.yaml 与文件共享\",\"link\":\"/orca/config\"},{\"text\":\"环境变量与密钥\",\"link\":\"/orca/secrets\"}],\"collapsed\":false},{\"text\":\"04 Agent 与日常使用\",\"items\":[{\"text\":\"选择助手与交互方式\",\"link\":\"/orca/agents\"},{\"text\":\"历史、用量与工具接入\",\"link\":\"/orca/sessions\"},{\"text\":\"终端、文件与浏览器\",\"link\":\"/orca/editor\"}],\"collapsed\":false},{\"text\":\"05 评审与交付\",\"items\":[{\"text\":\"从差异到合并请求\",\"link\":\"/orca/review\"},{\"text\":\"五种常用操作\",\"link\":\"/orca/recipes\"}],\"collapsed\":false},{\"text\":\"06 远程与自动化\",\"items\":[{\"text\":\"本机、SSH、WSL 与服务器\",\"link\":\"/orca/remote\"},{\"text\":\"CLI 命令与多助手编排\",\"link\":\"/orca/cli\"},{\"text\":\"Bot、连接器与授权\",\"link\":\"/orca/bots\"}],\"collapsed\":false},{\"text\":\"07 扩展、治理与排障\",\"items\":[{\"text\":\"通知与移动端\",\"link\":\"/orca/mobile\"},{\"text\":\"设置、隐私与插件\",\"link\":\"/orca/governance\"},{\"text\":\"按症状排查\",\"link\":\"/orca/trouble\"},{\"text\":\"中英对照索引与许可\",\"link\":\"/orca/sources\"}],\"collapsed\":false}],\"/mcp/zh/\":[{\"text\":\"中文译本\",\"items\":[{\"text\":\"全部译文与版本目录\",\"link\":\"/mcp/official\"},{\"text\":\"回到 MCP 专题\",\"link\":\"/mcp/intro\"}]},{\"text\":\"2026-07-28 · 使用指南\",\"items\":[{\"text\":\"什么是模型上下文协议（MCP）？\",\"link\":\"/mcp/zh/docs/2026-07-28/getting-started/intro\"},{\"text\":\"MCP 架构概览\",\"link\":\"/mcp/zh/docs/2026-07-28/learn/architecture\"},{\"text\":\"理解 MCP 服务器\",\"link\":\"/mcp/zh/docs/2026-07-28/learn/server-concepts\"},{\"text\":\"理解 MCP 客户端\",\"link\":\"/mcp/zh/docs/2026-07-28/learn/client-concepts\"},{\"text\":\"协议版本与演进\",\"link\":\"/mcp/zh/docs/2026-07-28/learn/versioning\"},{\"text\":\"官方 SDK\",\"link\":\"/mcp/zh/docs/2026-07-28/sdk\"},{\"text\":\"连接本地 MCP 服务器\",\"link\":\"/mcp/zh/docs/2026-07-28/develop/connect-local-servers\"},{\"text\":\"连接远程 MCP 服务器\",\"link\":\"/mcp/zh/docs/2026-07-28/develop/connect-remote-servers\"},{\"text\":\"构建 MCP 服务器\",\"link\":\"/mcp/zh/docs/2026-07-28/develop/build-server\"},{\"text\":\"构建 MCP 客户端\",\"link\":\"/mcp/zh/docs/2026-07-28/develop/build-client\"},{\"text\":\"客户端最佳实践\",\"link\":\"/mcp/zh/docs/2026-07-28/develop/clients/client-best-practices\"},{\"text\":\"借助 Agent Skills 开发\",\"link\":\"/mcp/zh/docs/2026-07-28/develop/build-with-agent-skills\"},{\"text\":\"调试指南\",\"link\":\"/mcp/zh/docs/2026-07-28/tools/debugging\"},{\"text\":\"MCP Inspector 入门\",\"link\":\"/mcp/zh/docs/2026-07-28/tools/inspector\"},{\"text\":\"Inspector 授权流程\",\"link\":\"/mcp/zh/docs/2026-07-28/tools/inspector/authorization\"},{\"text\":\"Inspector 命令行客户端\",\"link\":\"/mcp/zh/docs/2026-07-28/tools/inspector/cli\"},{\"text\":\"Inspector 配置与参数\",\"link\":\"/mcp/zh/docs/2026-07-28/tools/inspector/configuration\"},{\"text\":\"负载测试\",\"link\":\"/mcp/zh/docs/2026-07-28/tools/inspector/load-testing\"},{\"text\":\"mcpdo 连接客户端\",\"link\":\"/mcp/zh/docs/2026-07-28/tools/inspector/mcpdo\"},{\"text\":\"Inspector 中的新旧协议\",\"link\":\"/mcp/zh/docs/2026-07-28/tools/inspector/protocol-eras\"},{\"text\":\"Inspector 操作示例\",\"link\":\"/mcp/zh/docs/2026-07-28/tools/inspector/recipes\"},{\"text\":\"Inspector 安全设置\",\"link\":\"/mcp/zh/docs/2026-07-28/tools/inspector/security\"},{\"text\":\"Inspector 终端界面\",\"link\":\"/mcp/zh/docs/2026-07-28/tools/inspector/tui\"},{\"text\":\"Inspector 网页客户端\",\"link\":\"/mcp/zh/docs/2026-07-28/tools/inspector/web\"},{\"text\":\"理解 MCP 授权\",\"link\":\"/mcp/zh/docs/2026-07-28/tutorials/security/authorization\"},{\"text\":\"本地服务器安全\",\"link\":\"/mcp/zh/docs/2026-07-28/tutorials/security/local-server-security\"},{\"text\":\"安全最佳实践\",\"link\":\"/mcp/zh/docs/2026-07-28/tutorials/security/security_best_practices\"}],\"collapsed\":true},{\"text\":\"2026-07-28 · 协议规范\",\"items\":[{\"text\":\"协议规范总览\",\"link\":\"/mcp/zh/specification/2026-07-28/overview\"},{\"text\":\"主要变更\",\"link\":\"/mcp/zh/specification/2026-07-28/changelog\"},{\"text\":\"协议架构\",\"link\":\"/mcp/zh/specification/2026-07-28/architecture/overview\"},{\"text\":\"基础协议概览\",\"link\":\"/mcp/zh/specification/2026-07-28/basic/overview\"},{\"text\":\"版本选择与向后兼容\",\"link\":\"/mcp/zh/specification/2026-07-28/basic/versioning\"},{\"text\":\"传输层概览\",\"link\":\"/mcp/zh/specification/2026-07-28/basic/transports/overview\"},{\"text\":\"标准输入输出（stdio）\",\"link\":\"/mcp/zh/specification/2026-07-28/basic/transports/stdio\"},{\"text\":\"Streamable HTTP\",\"link\":\"/mcp/zh/specification/2026-07-28/basic/transports/streamable-http\"},{\"text\":\"交互模式概览\",\"link\":\"/mcp/zh/specification/2026-07-28/basic/patterns/overview\"},{\"text\":\"服务端能力总览\",\"link\":\"/mcp/zh/specification/2026-07-28/server/overview\"},{\"text\":\"服务发现\",\"link\":\"/mcp/zh/specification/2026-07-28/server/discover\"},{\"text\":\"工具（Tools）\",\"link\":\"/mcp/zh/specification/2026-07-28/server/tools\"},{\"text\":\"资源（Resources）\",\"link\":\"/mcp/zh/specification/2026-07-28/server/resources\"},{\"text\":\"提示模板（Prompts）\",\"link\":\"/mcp/zh/specification/2026-07-28/server/prompts\"},{\"text\":\"授权服务器发现\",\"link\":\"/mcp/zh/specification/2026-07-28/basic/authorization/authorization-server-discovery\"},{\"text\":\"客户端注册\",\"link\":\"/mcp/zh/specification/2026-07-28/basic/authorization/client-registration\"},{\"text\":\"授权\",\"link\":\"/mcp/zh/specification/2026-07-28/basic/authorization/overview\"},{\"text\":\"授权安全注意事项\",\"link\":\"/mcp/zh/specification/2026-07-28/basic/authorization/security-considerations\"},{\"text\":\"取消请求\",\"link\":\"/mcp/zh/specification/2026-07-28/basic/patterns/cancellation\"},{\"text\":\"多轮往返请求（MRTR）\",\"link\":\"/mcp/zh/specification/2026-07-28/basic/patterns/mrtr\"},{\"text\":\"进度通知\",\"link\":\"/mcp/zh/specification/2026-07-28/basic/patterns/progress\"},{\"text\":\"订阅\",\"link\":\"/mcp/zh/specification/2026-07-28/basic/patterns/subscriptions\"},{\"text\":\"向用户征询信息（Elicitation）\",\"link\":\"/mcp/zh/specification/2026-07-28/client/elicitation\"},{\"text\":\"根目录（Roots）\",\"link\":\"/mcp/zh/specification/2026-07-28/client/roots\"},{\"text\":\"采样（Sampling）\",\"link\":\"/mcp/zh/specification/2026-07-28/client/sampling\"},{\"text\":\"已弃用与已移除的功能\",\"link\":\"/mcp/zh/specification/2026-07-28/deprecated\"},{\"text\":\"数据结构参考（Schema）\",\"link\":\"/mcp/zh/specification/2026-07-28/schema\"},{\"text\":\"缓存\",\"link\":\"/mcp/zh/specification/2026-07-28/server/utilities/caching\"},{\"text\":\"自动补全\",\"link\":\"/mcp/zh/specification/2026-07-28/server/utilities/completion\"},{\"text\":\"日志\",\"link\":\"/mcp/zh/specification/2026-07-28/server/utilities/logging\"},{\"text\":\"分页\",\"link\":\"/mcp/zh/specification/2026-07-28/server/utilities/pagination\"}],\"collapsed\":true},{\"text\":\"其他文档\",\"items\":[{\"text\":\"扩展\",\"link\":\"/mcp/official#extensions\"},{\"text\":\"注册表\",\"link\":\"/mcp/official#registry\"},{\"text\":\"历史版本与草案\",\"link\":\"/mcp/official#archives\"},{\"text\":\"协议提案\",\"link\":\"/mcp/official#seps\"},{\"text\":\"社区治理\",\"link\":\"/mcp/official#community\"},{\"text\":\"翻译与许可\",\"link\":\"/mcp/official#license\"}]}],\"/mcp/\":[{\"text\":\"官方文档 · 中文译本\",\"items\":[{\"text\":\"译文目录 · 368 篇\",\"link\":\"/mcp/official\"},{\"text\":\"2026-07-28 使用指南\",\"link\":\"/mcp/official#guides\"},{\"text\":\"2026-07-28 协议规范\",\"link\":\"/mcp/official#spec\"}]},{\"text\":\"01 从告警认识 MCP\",\"collapsed\":false,\"items\":[{\"text\":\"MCP 入门\",\"link\":\"/mcp/intro\"},{\"text\":\"五个正式版本对照\",\"link\":\"/mcp/versions\"}]},{\"text\":\"02 深入 2026-07-28\",\"collapsed\":false,\"items\":[{\"text\":\"请求、发现与结果\",\"link\":\"/mcp/protocol\"},{\"text\":\"多轮输入、订阅与 Tasks\",\"link\":\"/mcp/interaction\"},{\"text\":\"旧服务迁移与五版实测\",\"link\":\"/mcp/migration\"}]},{\"text\":\"03 Python 动手实验\",\"collapsed\":false,\"items\":[{\"text\":\"实验一 · 写一个告警服务\",\"link\":\"/mcp/python\"},{\"text\":\"实验二 · 复现一次 HTTP 400\",\"link\":\"/mcp/http\"}]},{\"text\":\"04 AWS Cloud 实践\",\"collapsed\":false,\"items\":[{\"text\":\"AWS Labs 服务怎么选\",\"link\":\"/mcp/aws\"},{\"text\":\"接入真实 AWS 前的权限检查\",\"link\":\"/mcp/iam\"},{\"text\":\"演练 · CloudWatch 5xx 告警\",\"link\":\"/mcp/incident\"}]},{\"text\":\"05 运维与故障定位\",\"collapsed\":false,\"items\":[{\"text\":\"部署、缓存与排障\",\"link\":\"/mcp/operations\"},{\"text\":\"官方资料与实验代码\",\"link\":\"/mcp/sources\"}]}]},\"outline\":{\"level\":[2,3],\"label\":\"本页目录\"},\"docFooter\":{\"prev\":\"上一篇\",\"next\":\"下一篇\"},\"sidebarMenuLabel\":\"全书目录\",\"returnToTopLabel\":\"回到顶部\",\"darkModeSwitchLabel\":\"主题\",\"lightModeSwitchTitle\":\"切换到浅色\",\"darkModeSwitchTitle\":\"切换到深色\",\"search\":{\"provider\":\"local\",\"options\":{\"miniSearch\":{\"options\":{\"tokenize\":\"_vp-fn_(s) => s.match(/[\\\\u3400-\\\\u9fff]|[a-zA-Z0-9_]+/g) || []\"},\"searchOptions\":{\"combineWith\":\"AND\",\"fuzzy\":false,\"prefix\":true}},\"translations\":{\"button\":{\"buttonText\":\"搜索手册\",\"buttonAriaLabel\":\"搜索手册\"},\"modal\":{\"noResultsText\":\"没有找到相关章节\",\"resetButtonTitle\":\"清空搜索\",\"footer\":{\"selectText\":\"选择\",\"navigateText\":\"切换\",\"closeText\":\"关闭\"}}}}},\"footer\":{\"message\":\"LearnAgent · 非官方中文学习手册　<a href=\\\"/LearnAgent/orca/sources.html\\\">Orca 许可</a> · <a href=\\\"/LearnAgent/mcp/sources.html\\\">MCP 来源</a>\"}},\"locales\":{},\"scrollOffset\":134,\"cleanUrls\":false}"));</script>
+    
+  </body>
+</html>
